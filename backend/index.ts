@@ -14,6 +14,10 @@ const io = new Server(server, {
   }
 });
 
+io.on('connection', (socket) => {
+  console.log(`User connected: ${socket.id}`);
+});
+
 server.listen(3000, () => {
   console.log('Server running on http://localhost:3000');
 });
