@@ -6,6 +6,8 @@ const cors = require('cors');
 const app = express();
 app.use(cors());
 
+let PORT = 3000;
+
 const server = http.createServer(app);
 const io = new Server(server, {
   cors: {
@@ -16,11 +18,12 @@ const io = new Server(server, {
 
 io.on('connection', (socket) => {
   console.log(`User connected: ${socket.id}`);
+
   socket.on("ping", (date: Date, callback) => {
     callback();
   });
 });
 
-server.listen(3000, () => {
-  console.log('Server running on http://localhost:3000');
+server.listen(PORT, () => {
+  console.log(`Server running at http://localhost:${PORT}`);
 });
