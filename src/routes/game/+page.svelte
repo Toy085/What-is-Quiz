@@ -1,11 +1,16 @@
 <script lang="ts">
     import { onMount } from 'svelte';
+    import { io } from 'socket.io-client';
     import Gameboard from '$lib/gameboard.svelte';
+
     let ingame: boolean = true
     let host: boolean = false
 
     let categoriesText = $state<string[]>(Array(5).fill("Lorem"));
     let questionText = $state<string[]>(Array(25).fill(""));
+
+    const ENDPOINT = 'http://localhost:3000';
+    const socket = io(ENDPOINT);
 
     onMount(() => {
         if (localStorage?.getItem('localQuiz')) {
