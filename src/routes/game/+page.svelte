@@ -20,4 +20,5 @@
 
 {#if ingame}
     <Gameboard CategoriesText={categoriesText} QuestionText={questionText}/>
+    <button class="bg-red-500 hover:bg-red-700 text-white text-3xl font-bold py-2 px-4 rounded cursor-pointer">Buzz</button>
 {/if}
