@@ -8,6 +8,7 @@
 
     let categoriesText = $state<string[]>(Array(5).fill("Lorem"));
     let questionText = $state<string[]>(Array(25).fill(""));
+    let gameboard: any = $state();
 
     const ENDPOINT = 'http://localhost:3000';
     const socket = io(ENDPOINT);
@@ -19,13 +20,14 @@
             categoriesText = tempQuiz.categoriesText || Array(5).fill("Lorem");
             questionText = tempQuiz.questionText || Array(25).fill("");
         }
+        gameboard?.disableCell(1) // wont work :((((
     });
 </script>
 
 <h1 class="text-5xl font-bold m-5 text-center">{host ? "Host" : "Play"}</h1>
 
 {#if ingame}
-    <Gameboard hosting={host} CategoriesText={categoriesText} QuestionText={questionText}/>
+    <Gameboard bind:this={gameboard} hosting={host} CategoriesText={categoriesText} QuestionText={questionText}/>
     {#if !host}
         <button class="bg-red-500 hover:bg-red-700 text-white text-3xl font-bold py-2 px-4 rounded cursor-pointer">Buzz</button>
     {/if}
