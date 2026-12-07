@@ -3,11 +3,12 @@
 
   interface Props {
     creation: boolean;
+    hosting: boolean;
     QuestionText: Array<string>;
     CategoriesText: Array<string>;
   }
 
-  let { creation = false, QuestionText = $bindable(Array(25).fill("")), CategoriesText = $bindable(Array(5).fill("Lorem"))} = $props();
+  let { creation = false, hosting = false, QuestionText = $bindable(Array(25).fill("")), CategoriesText = $bindable(Array(5).fill("Lorem"))} = $props();
 
   const cellTypes = {
     text: 0,
@@ -76,8 +77,13 @@
     <button class="absolute top-0 right-0" onclick={() => closeEditCell()}>
       <img alt="close" src={closeIcon} class="w-12">
     </button>
-  {:else if !creation}
+  {:else}
     <p class="font-bold text-7xl text-center">{QuestionText[activeCell != null ? activeCell : 0]}</p>
+    {#if hosting}
+      <button class="absolute top-0 right-0" onclick={() => closeEditCell()}>
+        <img alt="close" src={closeIcon} class="w-12">
+      </button>
+    {/if}
   {/if}
 </div>
 

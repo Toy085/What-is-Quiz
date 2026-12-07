@@ -25,8 +25,8 @@
 <h1 class="text-5xl font-bold m-5 text-center">{host ? "Host" : "Play"}</h1>
 
 {#if ingame}
-    <Gameboard CategoriesText={categoriesText} QuestionText={questionText}/>
+    <Gameboard hosting={host} CategoriesText={categoriesText} QuestionText={questionText}/>
     {#if !host}
-    <button class="bg-red-500 hover:bg-red-700 text-white text-3xl font-bold py-2 px-4 rounded cursor-pointer">Buzz</button>
+        <button class="bg-red-500 hover:bg-red-700 text-white text-3xl font-bold py-2 px-4 rounded cursor-pointer">Buzz</button>
     {/if}
 {/if}
