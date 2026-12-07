@@ -21,6 +21,7 @@ const db = new DatabaseSync('app.db');
 db.exec('CREATE TABLE IF NOT EXISTS games (gameID TEXT NOT NULL, quiz TEXT NOT NULL, users BLOB NOT NULL, expire_date DATE)');
 
 const add_game = db.prepare('INSERT INTO games (gameID, quiz, users) VALUES (?, ?, ?)');
+const del_game = db.prepare('DELETE FROM games WHERE gameID = ?')
 
 io.on('connection', (socket) => {
   console.log(`User connected: ${socket.id}`);
