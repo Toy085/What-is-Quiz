@@ -5,7 +5,7 @@
     const ENDPOINT = 'http://localhost:3000';
     const socket = io(ENDPOINT);
 
-    let Teams: number = $state(0)
+    let Teams: number = $state(2)
     let MaxPlayers: number = $state(3)
     let password: string = $state("")
     let Quiz: object = $state({})
