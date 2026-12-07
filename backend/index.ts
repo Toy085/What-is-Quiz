@@ -47,7 +47,7 @@ server.listen(PORT, () => {
 
 function generateGameID() {
   let gID: string = ""
-  let characters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  let characters: string = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 
   for (let i = 0; i < 3; i++) { gID += getRandomInt(9); }
   for (let i = 0; i < 3; i++) { gID += characters.charAt(Math.floor(Math.random() * characters.length)); }
