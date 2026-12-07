@@ -1,6 +1,7 @@
 const express = require('express');
 const http = require('http');
 const { Server } = require('socket.io');
+const { DatabaseSync } = require('node:sqlite');
 const cors = require('cors');
 
 const app = express();
@@ -15,6 +16,9 @@ const io = new Server(server, {
     methods: ["GET", "POST"]
   }
 });
+
+const db = new DatabaseSync('app.db');
+db.exec('CREATE TABLE IF NOT EXISTS games (gameID TEXT NOT NULL, quiz TEXT NOT NULL, users BLOB NOT NULL, expire_date DATE)');
 
 io.on('connection', (socket) => {
   console.log(`User connected: ${socket.id}`);
