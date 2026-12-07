@@ -45,6 +45,12 @@ io.on('connection', (socket) => {
       status: 200
     });
   });
+
+  socket.on("buzz", (username: string, gameID: string, callback: any) => {
+    socket.to(gameID).emit("buzz", username, gameID);
+    console.log("buzz!")
+    //callback({status: 200 })
+  });
 });
 
 server.listen(PORT, () => {
