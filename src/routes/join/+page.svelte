@@ -15,6 +15,7 @@
             if (response.status === 200) {
                 localStorage?.setItem("playerState", "play");
                 localStorage?.setItem("username", username);
+                localStorage?.setItem("gameID", gameID);
                 const a = document.createElement("a");
                 a.href = "/game";
                 a.click();

@@ -3,30 +3,32 @@
     import { io } from 'socket.io-client';
     import Gameboard from '$lib/gameboard.svelte';
 
-    let ingame: boolean = true
-    let host: boolean = $state(false)
+    let ingame: boolean = true;
+    let host: boolean = $state(false);
 
     let categoriesText = $state<string[]>(Array(5).fill("Lorem"));
     let questionText = $state<string[]>(Array(25).fill(""));
     let gameboard: any = $state();
 
-    let username: string = $state("")
+    let username: string = $state("");
+    let gameID: string = $state("");
 
     const ENDPOINT = 'http://localhost:3000';
     const socket = io(ENDPOINT);
 
     onMount(() => {
-        host = localStorage?.getItem('playerState') == "host" ? true : false
+        host = localStorage?.getItem('playerState') == "host" ? true : false;
+        gameID = localStorage?.getItem("gameID");
         if (localStorage?.getItem('localQuiz')) {
             const tempQuiz = JSON.parse(localStorage.getItem('localQuiz') || '{}');
             categoriesText = tempQuiz.categoriesText || Array(5).fill("Lorem");
             questionText = tempQuiz.questionText || Array(25).fill("");
         }
-        gameboard?.disableCell(1) // wont work :((((
+        gameboard?.disableCell(1); // wont work :((((
     });
 
     function buzz() {
-        socket.emit("buzz", username);
+        socket.emit("buzz", username, gameID);
     }
 </script>
 

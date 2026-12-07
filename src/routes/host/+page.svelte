@@ -18,6 +18,7 @@
         socket.emit("host", (Quiz), (Teams), (MaxPlayers), (password), (response) => {
             if (response.status === 200) {
                 localStorage?.setItem("playerState", "host");
+                localStorage?.setItem("gameID", response.gameID);
                 const a = document.createElement("a");
                 a.href = "/game";
                 a.click();
