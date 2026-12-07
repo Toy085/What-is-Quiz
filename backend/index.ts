@@ -22,6 +22,13 @@ io.on('connection', (socket) => {
   socket.on("ping", (date: Date, callback) => {
     callback();
   });
+  
+  socket.on("join", (gameID: string, username: string, password: string, callback: any) => {
+    socket.join(gameID);
+    callback({
+      status: 200
+    });
+  });
 });
 
 server.listen(PORT, () => {
