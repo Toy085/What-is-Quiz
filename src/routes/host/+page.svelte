@@ -4,7 +4,7 @@
     const ENDPOINT = 'http://localhost:3000';
     const socket = io(ENDPOINT);
 
-     socket.emit("host")
+    //socket.emit("host")
 </script>
 
 <h1 class="text-6xl font-bold m-5 text-center">Host</h1>
