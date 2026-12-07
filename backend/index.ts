@@ -22,6 +22,7 @@ db.exec('CREATE TABLE IF NOT EXISTS games (gameID TEXT NOT NULL, quiz TEXT NOT N
 
 const add_game = db.prepare('INSERT INTO games (gameID, quiz, users) VALUES (?, ?, ?)');
 const del_game = db.prepare('DELETE FROM games WHERE gameID = ?')
+const get_quiz = db.prepare('SELECT quiz FROM games WHERE gameID = ?')
 
 io.on('connection', (socket) => {
   console.log(`User connected: ${socket.id}`);
