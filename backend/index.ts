@@ -23,8 +23,13 @@ io.on('connection', (socket) => {
     callback();
   });
 
-  socket.on("host", (maxUsers: Number, password: string, callback: any) => {
-    socket.join(generateGameID());
+  socket.on("host", (teams: number, maxUsers: Number, password: string, callback: any) => {
+    let gID = generateGameID()
+    socket.join(gID);
+    callback({
+      status: 200,
+      gameID: gID
+    });
   });
   
   socket.on("join", (gameID: string, username: string, password: string, callback: any) => {
@@ -47,7 +52,6 @@ function generateGameID() {
   for (let i = 0; i < 3; i++) { gID += getRandomInt(9); }
   for (let i = 0; i < 3; i++) { gID += characters.charAt(Math.floor(Math.random() * characters.length)); }
 
-  console.log(gID)
   return gID
 }
 

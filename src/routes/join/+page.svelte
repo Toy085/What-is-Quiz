@@ -13,7 +13,6 @@
         if (username.length === 0) {return;}
         socket.emit("join", (gameID), (username), (password), (response) => {
             if (response.status === 200) {
-                document.cookie = "token=" + response.token;
                 localStorage.setItem("username", username);
                 const a = document.createElement("a");
                 a.href = "/game";

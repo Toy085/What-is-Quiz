@@ -4,7 +4,7 @@
     import Gameboard from '$lib/gameboard.svelte';
 
     let ingame: boolean = true
-    let host: boolean = false
+    let host: boolean = $state(false)
 
     let categoriesText = $state<string[]>(Array(5).fill("Lorem"));
     let questionText = $state<string[]>(Array(25).fill(""));
@@ -13,6 +13,7 @@
     const socket = io(ENDPOINT);
 
     onMount(() => {
+        host = localStorage?.getItem('playerState') == "host" ? true : false
         if (localStorage?.getItem('localQuiz')) {
             const tempQuiz = JSON.parse(localStorage.getItem('localQuiz') || '{}');
             categoriesText = tempQuiz.categoriesText || Array(5).fill("Lorem");

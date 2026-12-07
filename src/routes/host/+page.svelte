@@ -1,15 +1,36 @@
 <script lang="ts">
+  import { match } from "$app/paths";
     import { io } from "socket.io-client";
 
     const ENDPOINT = 'http://localhost:3000';
     const socket = io(ENDPOINT);
 
-    //socket.emit("host")
+    let Teams: number = $state(0)
+    let MaxPlayers: number = $state(3)
+    let password: string = $state("")
+
+    function host() {
+        socket.emit("host", (Teams), (MaxPlayers), (password), (response) => {
+            if (response.status === 200) {
+                const a = document.createElement("a");
+                a.href = "/game";
+                a.click();
+            } else {
+                return response.status;
+            }
+        })
+    }
 </script>
 
 <h1 class="text-6xl font-bold m-5 text-center">Host</h1>
 
-<form>
-    <!--Add form-->
-    <!--Password, max users, etc-->
+<form onsubmit={host} class="flex flex-col bg-blue-700/10 w-75 m-auto mt-5 p-5 gap-2 rounded-2xl">
+    <label for="teams">Teams:</label>
+    <input type="number" id="teams" name="teams" bind:value={Teams} placeholder="3" min="2" max="5" class="bg-amber-50/25" required>
+    <label for="mxU">Max Players:</label>
+    <input type="number" id="mxU" name="mxU" bind:value={MaxPlayers} placeholder="6" min="2" max="12" class="bg-amber-50/25" required>
+    <label for="pwd">Password (not required):</label>
+    <input type="password" id="pwd" name="pwd" bind:value={password} class="bg-amber-50/25">
+
+    <button class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded cursor-pointer">Host</button>
 </form>
