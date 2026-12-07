@@ -74,16 +74,13 @@
 <div class="flex justify-center items-center rounded-lg w-[70vw] h-[35vw] shadow-2xl transform-[translate(-50%,-50%)] absolute top-[40%] left-[50%] bg-blue-600 p-5" class:invisible={activeCell === null || currentCellType === cellTypes.title}>
   {#if creation}
     <textarea maxlength="125" bind:value={QuestionText[activeCell != null ? activeCell : 0]} class="w-full h-full font-bold text-7xl text-center resize-none bg-transparent"></textarea>
-    <button class="absolute top-0 right-0" onclick={() => closeEditCell()}>
-      <img alt="close" src={closeIcon} class="w-12">
-    </button>
   {:else}
     <p class="font-bold text-7xl text-center">{QuestionText[activeCell != null ? activeCell : 0]}</p>
-    {#if hosting}
+  {/if}
+  {#if hosting || creation}
       <button class="absolute top-0 right-0" onclick={() => closeEditCell()}>
         <img alt="close" src={closeIcon} class="w-12">
       </button>
-    {/if}
   {/if}
 </div>
 
