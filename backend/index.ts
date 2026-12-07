@@ -20,11 +20,14 @@ const io = new Server(server, {
 const db = new DatabaseSync('app.db');
 db.exec('CREATE TABLE IF NOT EXISTS games (gameID TEXT NOT NULL, quiz TEXT NOT NULL, users BLOB NOT NULL, expire_date DATE)');
 
+const add_game = db.prepare('INSERT INTO games (gameID, quiz, users) VALUES (?, ?, ?)');
+
 io.on('connection', (socket) => {
   console.log(`User connected: ${socket.id}`);
 
-  socket.on("host", (quiz: object, teams: number, maxUsers: Number, password: string, callback: any) => {
+  socket.on("host", (quiz: string, teams: number, maxUsers: Number, password: string, callback: any) => {
     let gID = generateGameID()
+    add_game.run(gID, quiz, "");
     socket.join(gID);
 
     callback({

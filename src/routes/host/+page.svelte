@@ -8,10 +8,10 @@
     let Teams: number = $state(2)
     let MaxPlayers: number = $state(3)
     let password: string = $state("")
-    let Quiz: object = $state({})
+    let Quiz: string = $state("")
 
     onMount(() => {
-        Quiz = JSON.parse(localStorage.getItem('localQuiz') || '{}');
+        Quiz = localStorage?.getItem('localQuiz');
     });
 
     function host() {
