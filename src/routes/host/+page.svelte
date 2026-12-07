@@ -12,6 +12,7 @@
     function host() {
         socket.emit("host", (Teams), (MaxPlayers), (password), (response) => {
             if (response.status === 200) {
+                localStorage?.setItem("playerState", "host");
                 const a = document.createElement("a");
                 a.href = "/game";
                 a.click();
