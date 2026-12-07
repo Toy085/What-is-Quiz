@@ -19,7 +19,7 @@ const io = new Server(server, {
 io.on('connection', (socket) => {
   console.log(`User connected: ${socket.id}`);
 
-  socket.on("host", (teams: number, maxUsers: Number, password: string, callback: any) => {
+  socket.on("host", (quiz, teams: number, maxUsers: Number, password: string, callback: any) => {
     let gID = generateGameID()
     socket.join(gID);
 
@@ -31,7 +31,7 @@ io.on('connection', (socket) => {
   
   socket.on("join", (gameID: string, username: string, password: string, callback: any) => {
     socket.join(gameID);
-    
+
     callback({
       status: 200
     });
