@@ -22,6 +22,7 @@ io.on('connection', (socket) => {
   socket.on("host", (teams: number, maxUsers: Number, password: string, callback: any) => {
     let gID = generateGameID()
     socket.join(gID);
+
     callback({
       status: 200,
       gameID: gID
@@ -29,8 +30,8 @@ io.on('connection', (socket) => {
   });
   
   socket.on("join", (gameID: string, username: string, password: string, callback: any) => {
-    
     socket.join(gameID);
+    
     callback({
       status: 200
     });
