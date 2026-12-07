@@ -22,8 +22,13 @@ io.on('connection', (socket) => {
   socket.on("ping", (date: Date, callback) => {
     callback();
   });
+
+  socket.on("host", (maxUsers: Number, password: string, callback: any) => {
+    socket.join(generateGameID());
+  });
   
   socket.on("join", (gameID: string, username: string, password: string, callback: any) => {
+    
     socket.join(gameID);
     callback({
       status: 200
@@ -34,3 +39,18 @@ io.on('connection', (socket) => {
 server.listen(PORT, () => {
   console.log(`Server running at http://localhost:${PORT}`);
 });
+
+function generateGameID() {
+  let gID: string = ""
+  let characters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+
+  for (let i = 0; i < 3; i++) { gID += getRandomInt(9); }
+  for (let i = 0; i < 3; i++) { gID += characters.charAt(Math.floor(Math.random() * characters.length)); }
+
+  console.log(gID)
+  return gID
+}
+
+function getRandomInt(max: number) {
+  return Math.floor(Math.random() * max);
+}
