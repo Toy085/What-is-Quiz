@@ -11,7 +11,7 @@
 
 {@render children()}
 
-<p class="fixed bottom-0 left-[50%] transform-[translate(-50%,-50%)]">Made with ❤️ by <a href="https://github.com/Toy085/What-is-Quiz" class="underline text-blue-500">Toy085</a></p>
+<p class="fixed text-xs text-shadow-sm bottom-0 left-[50%] transform-[translate(-50%,-50%)]">Made with ❤️ by <a href="https://github.com/Toy085/What-is-Quiz" class="underline text-blue-500">Toy085</a></p>
 
 <style>
 	@reference "tailwindcss";
