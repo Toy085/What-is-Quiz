@@ -1,4 +1,5 @@
 <script lang="ts">
+    import { onMount } from 'svelte';
     import Gameboard from '$lib/gameboard.svelte';
     import Returnbutton from '$lib/assets/returnbutton.svelte';
 
@@ -7,11 +8,13 @@
     let creationMode: boolean = $state(false);
     let autoSaveQuiz: boolean = $state(true);
 
-    if (localStorage?.getItem('localQuiz')) {
-        const tempQuiz = JSON.parse(localStorage.getItem('localQuiz') || '{}');
-        categoriesText = tempQuiz.categoriesText || Array(5).fill("Lorem");
-        questionText = tempQuiz.questionText || Array(25).fill("");
-    }
+    onMount(() => {
+        if (localStorage?.getItem('localQuiz')) {
+            const tempQuiz = JSON.parse(localStorage.getItem('localQuiz') || '{}');
+            categoriesText = tempQuiz.categoriesText || Array(5).fill("Lorem");
+            questionText = tempQuiz.questionText || Array(25).fill("");
+        }
+    });
     
     clearTimeout;
     setTimeout(autoSave, 10000);
