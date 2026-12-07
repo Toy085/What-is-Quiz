@@ -19,10 +19,6 @@ const io = new Server(server, {
 io.on('connection', (socket) => {
   console.log(`User connected: ${socket.id}`);
 
-  socket.on("ping", (date: Date, callback) => {
-    callback();
-  });
-
   socket.on("host", (teams: number, maxUsers: Number, password: string, callback: any) => {
     let gID = generateGameID()
     socket.join(gID);
