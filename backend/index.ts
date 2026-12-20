@@ -21,14 +21,15 @@ const db = new DatabaseSync('app.db');
 db.exec('CREATE TABLE IF NOT EXISTS games (gameID TEXT NOT NULL, quiz TEXT NOT NULL, users BLOB NOT NULL, expire_date DATE)');
 
 const add_game = db.prepare('INSERT INTO games (gameID, quiz, users) VALUES (?, ?, ?)');
-const del_game = db.prepare('DELETE FROM games WHERE gameID = ?')
-const get_quiz = db.prepare('SELECT quiz FROM games WHERE gameID = ?')
+const del_game = db.prepare('DELETE FROM games WHERE gameID = ?');
+const get_quiz = db.prepare('SELECT quiz FROM games WHERE gameID = ?');
+
 
 io.on('connection', (socket) => {
   console.log(`User connected: ${socket.id}`);
 
   socket.on("host", (quiz: string, teams: number, maxUsers: Number, password: string, callback: any) => {
-    let gID = generateGameID()
+    let gID = generateGameID();
     add_game.run(gID, quiz, "");
     socket.join(gID);
 
@@ -48,8 +49,8 @@ io.on('connection', (socket) => {
 
   socket.on("buzz", (username: string, gameID: string, callback: any) => {
     socket.to(gameID).emit("buzz", username, gameID);
-    console.log("buzz!")
-    //callback({ status: 200 })
+    console.log("buzz!");
+    //callback({ status: 200 });
   });
 });
 
@@ -58,7 +59,7 @@ server.listen(PORT, () => {
 });
 
 function generateGameID() {
-  let gID: string = ""
+  let gID: string = "";
   let characters: string = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 
   for (let i = 0; i < 3; i++) { gID += getRandomInt(9); }
