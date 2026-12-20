@@ -50,7 +50,7 @@ io.on('connection', (socket) => {
 
   socket.on("buzz", (username: string, gameID: string, callback: any) => {
     if ( activeBuzzes.has(gameID) ) { return; }
-    io.to(gameID).emit("buzz", username, gameID);
+    io.to(gameID).emit("lockBuzzer");
     activeBuzzes.set(gameID, username);
     console.log("buzz!");
     //callback({ status: 200 });

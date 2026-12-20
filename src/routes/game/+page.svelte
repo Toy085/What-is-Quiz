@@ -5,6 +5,7 @@
 
     let ingame: boolean = true;
     let host: boolean = $state(false);
+    let lockedBuzzer: boolean = $state(false);
 
     let categoriesText = $state<string[]>(Array(5).fill("Lorem"));
     let questionText = $state<string[]>(Array(25).fill(""));
@@ -18,7 +19,8 @@
 
     onMount(() => {
         host = localStorage?.getItem('playerState') == "host" ? true : false;
-        gameID = localStorage?.getItem("gameID");
+        gameID = localStorage?.getItem("gameID") ?? "";
+        username = localStorage?.getItem("username") ?? "";
         if (localStorage?.getItem('localQuiz')) {
             const tempQuiz = JSON.parse(localStorage.getItem('localQuiz') || '{}');
             categoriesText = tempQuiz.categoriesText || Array(5).fill("Lorem");
@@ -27,7 +29,13 @@
         gameboard?.disableCell(1); // wont work :((((
     });
 
+    socket.on("lockBuzzer", () => {
+        lockedBuzzer = true;
+        console.log("locked!");
+    });
+
     function buzz() {
+        lockedBuzzer = true;
         socket.emit("buzz", username, gameID);
     }
 </script>
@@ -37,6 +45,6 @@
 {#if ingame}
     <Gameboard bind:this={gameboard} hosting={host} CategoriesText={categoriesText} QuestionText={questionText}/>
     {#if !host}
-        <button class="bg-red-500 hover:bg-red-700 text-white text-3xl font-bold py-2 px-4 block m-auto rounded cursor-pointer" onclick={buzz}>Buzz</button>
+        <button class="bg-red-500 hover:bg-red-700 text-white text-3xl font-bold py-2 px-4 block m-auto rounded cursor-pointer" onclick={buzz} disabled={lockedBuzzer}>Buzz</button>
     {/if}
 {/if}
