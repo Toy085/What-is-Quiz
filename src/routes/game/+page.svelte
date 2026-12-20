@@ -45,6 +45,8 @@
 {#if ingame}
     <Gameboard bind:this={gameboard} hosting={host} CategoriesText={categoriesText} QuestionText={questionText}/>
     {#if !host}
-        <button class="bg-red-500 hover:bg-red-700 text-white text-3xl font-bold py-2 px-4 block m-auto rounded cursor-pointer" onclick={buzz} disabled={lockedBuzzer}>Buzz</button>
+        <button class="bg-red-500 hover:bg-red-700 text-white text-3xl font-bold py-2 px-4 block m-auto rounded cursor-pointer
+        disabled:cursor-not-allowed disabled:bg-gray-500" 
+        onclick={buzz} disabled={lockedBuzzer}>Buzz</button>
     {/if}
 {/if}
