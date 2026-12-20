@@ -3,7 +3,7 @@
     import { io } from 'socket.io-client';
     import Gameboard from '$lib/gameboard.svelte';
 
-    let ingame: boolean = true;
+    let inGame: boolean = true;
     let host: boolean = $state(false);
     let lockedBuzzer: boolean = $state(false);
 
@@ -43,7 +43,7 @@
 
 <h1 class="text-5xl font-bold m-5 text-center">{host ? "Host" : "Play"}</h1>
 
-{#if ingame}
+{#if inGame}
     <Gameboard bind:this={gameboard} hosting={host} CategoriesText={categoriesText} QuestionText={questionText}/>
     {#if !host}
         <button class="bg-red-500 hover:bg-red-700 text-white text-3xl font-bold py-2 px-4 block m-auto rounded cursor-pointer
