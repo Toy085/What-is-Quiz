@@ -26,7 +26,8 @@
             categoriesText = tempQuiz.categoriesText || Array(5).fill("Lorem");
             questionText = tempQuiz.questionText || Array(25).fill("");
         }
-        gameboard?.disableCell(1); // wont work :((((
+        
+        //gameboard?.disableCell(1); // wont work :((((
     });
 
     socket.on("lockBuzzer", () => {
