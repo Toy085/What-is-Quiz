@@ -24,6 +24,7 @@ const add_game = db.prepare('INSERT INTO games (gameID, quiz, users) VALUES (?, 
 const del_game = db.prepare('DELETE FROM games WHERE gameID = ?');
 const get_quiz = db.prepare('SELECT quiz FROM games WHERE gameID = ?');
 
+const activeBuzzes = new Map<string, string>(); // GameID, Username
 
 io.on('connection', (socket) => {
   console.log(`User connected: ${socket.id}`);
@@ -48,7 +49,9 @@ io.on('connection', (socket) => {
   });
 
   socket.on("buzz", (username: string, gameID: string, callback: any) => {
-    socket.to(gameID).emit("buzz", username, gameID);
+    if ( activeBuzzes.has(gameID) ) { return; }
+    io.to(gameID).emit("buzz", username, gameID);
+    activeBuzzes.set(gameID, username);
     console.log("buzz!");
     //callback({ status: 200 });
   });
