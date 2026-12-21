@@ -5,7 +5,7 @@
 
     let inGame: boolean = true;
     let host: boolean = $state(false);
-    let lockedBuzzer: boolean = $state(false);
+    let lockedBuzzer: boolean = $state(true);
 
     let categoriesText = $state<string[]>(Array(5).fill("Lorem"));
     let questionText = $state<string[]>(Array(25).fill(""));

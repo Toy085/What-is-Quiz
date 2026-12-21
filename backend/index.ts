@@ -34,6 +34,7 @@ io.on('connection', (socket) => {
     let gID = generateGameID();
     add_game.run(gID, quiz, "");
     socket.join(gID);
+    activeBuzzes.set(gID, "host");
 
     callback({
       status: 200,
