@@ -52,21 +52,43 @@ io.on('connection', (socket) => {
   });
   
   socket.on("rejoin", (gameID: string, username: string, callback: any) => {
-    if (get_game.get(gameID).game_exists == 0) { return; }
+    if (get_game.get(gameID).game_exists == 0) {
+      callback({
+        status: 404,
+        error: "Game does not exist"
+      });
+      
+      return; 
+    }
     socket.join(gameID);
+    callback({
+      status: 200
+    });
   });
 
   socket.on("buzz", (username: string, gameID: string, callback: any) => {
-    if ( activeBuzzes.has(gameID) ) { return; }
+    if ( activeBuzzes.has(gameID) ) {
+      callback({
+        status: 429,
+        error: "Buzzer locked!"
+      });
+
+      return; 
+    }
     io.to(gameID).emit("lockBuzzer");
     activeBuzzes.set(gameID, username);
-    //callback({ status: 200 });
+    callback({
+      status: 200
+    });
   });
 
   socket.on("resetBuzzers", (gameID: string, callback: any) => {
     activeBuzzes.delete(gameID);
     io.to(gameID).emit("unlockBuzzer");
-  })
+    callback({
+      status: 200
+    });
+  });
 });
 
 server.listen(PORT, () => {
