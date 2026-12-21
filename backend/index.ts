@@ -29,6 +29,7 @@ const del_game = db.prepare('DELETE FROM games WHERE gameID = ?');
 const del_old_games = db.prepare('DELETE FROM games WHERE expire_date < ?');
 
 const activeBuzzes = new Map<string, string>(); // GameID, Username
+const currentCell = new Map<string, {username: string, cellID: string}>(); // GameID, Username, CellID
 
 io.on('connection', (socket) => {
   console.log(`User connected: ${socket.id}`);
@@ -76,7 +77,7 @@ io.on('connection', (socket) => {
       status: 200
     });
   });
-  
+
   // Cell functions
   socket.on("openCell", (gameID: string, username: string, callback: any) => {
     // Open a cell for everyone, only on players turn.
