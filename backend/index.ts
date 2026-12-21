@@ -23,6 +23,7 @@ db.exec('CREATE TABLE IF NOT EXISTS games (gameID TEXT NOT NULL, quiz TEXT NOT N
 const add_game = db.prepare('INSERT INTO games (gameID, quiz, users) VALUES (?, ?, ?)');
 const del_game = db.prepare('DELETE FROM games WHERE gameID = ?');
 const get_quiz = db.prepare('SELECT quiz FROM games WHERE gameID = ?');
+const get_game = db.prepare('SELECT EXISTS(SELECT 1 FROM games WHERE gameID = ?) AS game_exists');
 
 const activeBuzzes = new Map<string, string>(); // GameID, Username
 
@@ -41,11 +42,17 @@ io.on('connection', (socket) => {
   });
   
   socket.on("join", (gameID: string, username: string, password: string, callback: any) => {
+    // Do password check here
     socket.join(gameID);
 
     callback({
       status: 200
     });
+  });
+  
+  socket.on("rejoin", (gameID: string, username: string, callback: any) => {
+    if (get_game.get(gameID).game_exists == 0) { return; }
+    socket.join(gameID);
   });
 
   socket.on("buzz", (username: string, gameID: string, callback: any) => {

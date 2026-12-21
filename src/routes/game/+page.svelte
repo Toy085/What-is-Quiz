@@ -26,6 +26,10 @@
             categoriesText = tempQuiz.categoriesText || Array(5).fill("Lorem");
             questionText = tempQuiz.questionText || Array(25).fill("");
         }
+
+        if (gameID !== "") {
+            socket.emit("rejoin", gameID, username);
+        }
         
         //gameboard?.disableCell(1); // wont work :((((
     });
