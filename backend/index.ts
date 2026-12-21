@@ -76,6 +76,21 @@ io.on('connection', (socket) => {
       status: 200
     });
   });
+  
+  // Cell functions
+  socket.on("openCell", (gameID: string, username: string, callback: any) => {
+    // Open a cell for everyone, only on players turn.
+    callback?.({
+      status: 404
+    });
+  });
+
+  socket.on("closeCell", (gameID: string, username: string, callback: any) => {
+    // Close all cells for everyone.
+    callback?.({
+      status: 404
+    });
+  });
 
   // Buzzer functions
   socket.on("buzz", (username: string, gameID: string, callback: any) => {
