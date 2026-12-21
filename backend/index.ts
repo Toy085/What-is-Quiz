@@ -21,9 +21,11 @@ const db = new DatabaseSync('app.db');
 db.exec('CREATE TABLE IF NOT EXISTS games (gameID TEXT NOT NULL, quiz TEXT NOT NULL, users BLOB NOT NULL, expire_date DATE)');
 
 const add_game = db.prepare('INSERT INTO games (gameID, quiz, users, expire_date) VALUES (?, ?, ?, ?)');
-const del_game = db.prepare('DELETE FROM games WHERE gameID = ?');
+
 const get_quiz = db.prepare('SELECT quiz FROM games WHERE gameID = ?');
 const get_game = db.prepare('SELECT EXISTS(SELECT 1 FROM games WHERE gameID = ?) AS game_exists');
+
+const del_game = db.prepare('DELETE FROM games WHERE gameID = ?');
 const del_old_games = db.prepare('DELETE FROM games WHERE expire_date < ?');
 
 const activeBuzzes = new Map<string, string>(); // GameID, Username
