@@ -36,7 +36,7 @@ io.on('connection', (socket) => {
     socket.join(gID);
     activeBuzzes.set(gID, "host");
 
-    callback({
+    callback?.({
       status: 200,
       gameID: gID
     });
@@ -46,14 +46,14 @@ io.on('connection', (socket) => {
     // Do password check here
     socket.join(gameID);
 
-    callback({
+    callback?.({
       status: 200
     });
   });
   
   socket.on("rejoin", (gameID: string, username: string, callback: any) => {
     if (get_game.get(gameID).game_exists == 0) {
-      callback({
+      callback?.({
         status: 404,
         error: "Game does not exist"
       });
@@ -61,14 +61,14 @@ io.on('connection', (socket) => {
       return; 
     }
     socket.join(gameID);
-    callback({
+    callback?.({
       status: 200
     });
   });
 
   socket.on("buzz", (username: string, gameID: string, callback: any) => {
     if ( activeBuzzes.has(gameID) ) {
-      callback({
+      callback?.({
         status: 429,
         error: "Buzzer locked!"
       });
@@ -77,7 +77,7 @@ io.on('connection', (socket) => {
     }
     io.to(gameID).emit("lockBuzzer");
     activeBuzzes.set(gameID, username);
-    callback({
+    callback?.({
       status: 200
     });
   });
@@ -85,7 +85,7 @@ io.on('connection', (socket) => {
   socket.on("resetBuzzers", (gameID: string, callback: any) => {
     activeBuzzes.delete(gameID);
     io.to(gameID).emit("unlockBuzzer");
-    callback({
+    callback?.({
       status: 200
     });
   });

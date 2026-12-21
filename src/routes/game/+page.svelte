@@ -28,7 +28,9 @@
         }
 
         if (gameID !== "") {
-            socket.emit("rejoin", gameID, username);
+            socket.emit("rejoin", gameID, username, (response: any) => {
+                console.log(response);
+            });
         }
         
         //gameboard?.disableCell(1); // wont work :((((
