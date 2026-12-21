@@ -32,12 +32,19 @@
 
     socket.on("lockBuzzer", () => {
         lockedBuzzer = true;
-        console.log("locked!");
+    });
+
+    socket.on("unlockBuzzer", () => {
+        lockedBuzzer = false;
     });
 
     function buzz() {
         lockedBuzzer = true;
         socket.emit("buzz", username, gameID);
+    }
+
+    function resetBuzzers() {
+        socket.emit("resetBuzzers", gameID);
     }
 </script>
 
