@@ -56,5 +56,9 @@
         <button class="bg-red-500 hover:bg-red-700 text-white text-3xl font-bold py-2 px-4 block m-auto rounded cursor-pointer
         disabled:cursor-not-allowed disabled:bg-gray-500" 
         onclick={buzz} disabled={lockedBuzzer}>Buzz</button>
+    {:else if host}
+        <button class="bg-red-500 hover:bg-red-700 text-white text-3xl font-bold py-6 px-7 block m-auto rounded cursor-pointer
+        disabled:cursor-not-allowed disabled:bg-gray-500"
+         onclick={resetBuzzers} disabled={!lockedBuzzer}>Unlock Buzzers</button>
     {/if}
 {/if}
