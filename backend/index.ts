@@ -20,10 +20,11 @@ const io = new Server(server, {
 const db = new DatabaseSync('app.db');
 db.exec('CREATE TABLE IF NOT EXISTS games (gameID TEXT NOT NULL, quiz TEXT NOT NULL, users BLOB NOT NULL, expire_date DATE)');
 
-const add_game = db.prepare('INSERT INTO games (gameID, quiz, users) VALUES (?, ?, ?)');
+const add_game = db.prepare('INSERT INTO games (gameID, quiz, users, expire_date) VALUES (?, ?, ?, ?)');
 const del_game = db.prepare('DELETE FROM games WHERE gameID = ?');
 const get_quiz = db.prepare('SELECT quiz FROM games WHERE gameID = ?');
 const get_game = db.prepare('SELECT EXISTS(SELECT 1 FROM games WHERE gameID = ?) AS game_exists');
+const del_old_games = db.prepare('DELETE FROM games WHERE expire_date < ?');
 
 const activeBuzzes = new Map<string, string>(); // GameID, Username
 
@@ -32,7 +33,14 @@ io.on('connection', (socket) => {
 
   socket.on("host", (quiz: string, teams: number, maxUsers: Number, password: string, callback: any) => {
     let gID = generateGameID();
-    add_game.run(gID, quiz, "");
+
+    del_old_games.run(new Date().toISOString());
+
+    var expire_date = new Date(Date.now());
+    expire_date.setDate(expire_date.getDate() + 1);
+    const expireDateValue = expire_date instanceof Date ? expire_date.toISOString() : expire_date;
+
+    add_game.run(gID, quiz, "", expireDateValue);
     socket.join(gID);
     activeBuzzes.set(gID, "host");
 
