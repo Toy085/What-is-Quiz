@@ -52,9 +52,13 @@ io.on('connection', (socket) => {
     if ( activeBuzzes.has(gameID) ) { return; }
     io.to(gameID).emit("lockBuzzer");
     activeBuzzes.set(gameID, username);
-    console.log("buzz!");
     //callback({ status: 200 });
   });
+
+  socket.on("resetBuzzers", (gameID: string, callback: any) => {
+    activeBuzzes.delete(gameID);
+    io.to(gameID).emit("unlockBuzzer");
+  })
 });
 
 server.listen(PORT, () => {
