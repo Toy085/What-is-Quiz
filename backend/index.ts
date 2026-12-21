@@ -16,10 +16,10 @@ const io = new Server(server, {
     methods: ["GET", "POST"]
   }
 });
-
+  // Database
 const db = new DatabaseSync('app.db');
 db.exec('CREATE TABLE IF NOT EXISTS games (gameID TEXT NOT NULL, quiz TEXT NOT NULL, users BLOB NOT NULL, expire_date DATE)');
-
+// Database functions
 const add_game = db.prepare('INSERT INTO games (gameID, quiz, users, expire_date) VALUES (?, ?, ?, ?)');
 
 const get_quiz = db.prepare('SELECT quiz FROM games WHERE gameID = ?');
@@ -70,12 +70,14 @@ io.on('connection', (socket) => {
       
       return; 
     }
+
     socket.join(gameID);
     callback?.({
       status: 200
     });
   });
 
+  // Buzzer functions
   socket.on("buzz", (username: string, gameID: string, callback: any) => {
     if ( activeBuzzes.has(gameID) ) {
       callback?.({
@@ -85,6 +87,7 @@ io.on('connection', (socket) => {
 
       return; 
     }
+
     io.to(gameID).emit("lockBuzzer");
     activeBuzzes.set(gameID, username);
     callback?.({
@@ -104,7 +107,7 @@ io.on('connection', (socket) => {
 server.listen(PORT, () => {
   console.log(`Server running at http://localhost:${PORT}`);
 });
-
+// Other functions
 function generateGameID() {
   let gID: string = "";
   let characters: string = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
