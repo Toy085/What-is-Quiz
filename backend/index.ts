@@ -25,6 +25,7 @@ const add_game = db.prepare('INSERT INTO games (gameID, quiz, password, users, e
 
 const get_quiz = db.prepare('SELECT quiz FROM games WHERE gameID = ?');
 const get_game = db.prepare('SELECT EXISTS(SELECT 1 FROM games WHERE gameID = ?) AS game_exists');
+const get_game_pwd = db.prepare('SELECT password FROM games WHERE gameID = ?');
 
 const del_game = db.prepare('DELETE FROM games WHERE gameID = ?');
 const del_old_games = db.prepare('DELETE FROM games WHERE expire_date < ?');
@@ -72,7 +73,8 @@ io.on('connection', (socket) => {
       
       return;
     }
-    bcrypt.compare(password, )
+    // Do password check
+    //await bcrypt.compare(password, get_game_pwd.get(gameID))
     socket.join(gameID);
 
     callback?.({
