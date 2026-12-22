@@ -64,6 +64,14 @@ io.on('connection', (socket) => {
   });
   
   socket.on("join", (gameID: string, username: string, password: string, callback: any) => {
+    if (get_game.get(gameID).game_exists == 0) {
+      callback?.({
+        status: 404,
+        error: "Game does not exist"
+      });
+      
+      return;
+    }
     // Do password check here
     socket.join(gameID);
 
@@ -79,7 +87,7 @@ io.on('connection', (socket) => {
         error: "Game does not exist"
       });
       
-      return; 
+      return;
     }
 
     socket.join(gameID);
