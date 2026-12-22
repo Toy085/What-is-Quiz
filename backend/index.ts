@@ -19,9 +19,9 @@ const io = new Server(server, {
 });
   // Database
 const db = new DatabaseSync('app.db');
-db.exec('CREATE TABLE IF NOT EXISTS games (gameID TEXT NOT NULL, quiz TEXT NOT NULL, users BLOB NOT NULL, expire_date DATE)');
+db.exec('CREATE TABLE IF NOT EXISTS games (gameID TEXT NOT NULL, quiz TEXT NOT NULL, password TEXT, users BLOB NOT NULL, expire_date DATE)');
 // Database functions
-const add_game = db.prepare('INSERT INTO games (gameID, quiz, users, expire_date) VALUES (?, ?, ?, ?)');
+const add_game = db.prepare('INSERT INTO games (gameID, quiz, password, users, expire_date) VALUES (?, ?, ?, ?, ?)');
 
 const get_quiz = db.prepare('SELECT quiz FROM games WHERE gameID = ?');
 const get_game = db.prepare('SELECT EXISTS(SELECT 1 FROM games WHERE gameID = ?) AS game_exists');
@@ -46,7 +46,7 @@ io.on('connection', (socket) => {
 
       const hashedPassword = password ? await bcrypt.hash(password, 10) : "";
 
-      add_game.run(gID, quiz, hashedPassword, expireDate.toISOString());
+      add_game.run(gID, quiz, hashedPassword, "", expireDate.toISOString());
       socket.join(gID);
       activeBuzzes.set(gID, "host");
 
@@ -72,7 +72,7 @@ io.on('connection', (socket) => {
       
       return;
     }
-    // Do password check here
+    bcrypt.compare(password, )
     socket.join(gameID);
 
     callback?.({
