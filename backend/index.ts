@@ -3,6 +3,7 @@ const http = require('http');
 const { Server } = require('socket.io');
 const { DatabaseSync } = require('node:sqlite');
 const cors = require('cors');
+const bcrypt = require('bcryptjs');
 
 const app = express();
 app.use(cors());
@@ -34,23 +35,32 @@ const currentCell = new Map<string, {username: string, cellID: string}>(); // Ga
 io.on('connection', (socket) => {
   console.log(`User connected: ${socket.id}`);
 
-  socket.on("host", (quiz: string, teams: number, maxUsers: Number, password: string, callback: any) => {
-    let gID = generateGameID();
+  socket.on("host", async (quiz: string, teams: number, maxUsers: Number, password: string, callback: any) => {
+    try {
+      const gID = generateGameID();
 
-    del_old_games.run(new Date().toISOString());
+      del_old_games.run(new Date().toISOString());
 
-    var expire_date = new Date(Date.now());
-    expire_date.setDate(expire_date.getDate() + 1);
-    const expireDateValue = expire_date instanceof Date ? expire_date.toISOString() : expire_date;
+      const expireDate = new Date();
+      expireDate.setDate(expireDate.getDate() + 1);
 
-    add_game.run(gID, quiz, "", expireDateValue);
-    socket.join(gID);
-    activeBuzzes.set(gID, "host");
+      const hashedPassword = password ? await bcrypt.hash(password, 10) : "";
 
-    callback?.({
-      status: 200,
-      gameID: gID
-    });
+      add_game.run(gID, quiz, hashedPassword, expireDate.toISOString());
+      socket.join(gID);
+      activeBuzzes.set(gID, "host");
+
+      callback?.({
+        status: 200,
+        gameID: gID
+      });
+    } catch (error) {
+      console.error("Could not create game:", error);
+      callback?.({
+        status: 500,
+        error: "Could not create game"
+      });
+    }
   });
   
   socket.on("join", (gameID: string, username: string, password: string, callback: any) => {
