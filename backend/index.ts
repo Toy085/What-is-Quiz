@@ -78,7 +78,8 @@ io.on('connection', (socket) => {
     socket.join(gameID);
 
     callback?.({
-      status: 200
+      status: 200,
+      lockBuzzer: activeBuzzes.has(gameID) ? true : false
     });
   });
   
@@ -93,8 +94,10 @@ io.on('connection', (socket) => {
     }
 
     socket.join(gameID);
+    
     callback?.({
-      status: 200
+      status: 200,
+      lockBuzzer: activeBuzzes.has(gameID) ? true : false
     });
   });
 

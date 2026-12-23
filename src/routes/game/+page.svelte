@@ -30,6 +30,7 @@
         if (gameID !== "") {
             socket.emit("rejoin", gameID, username, (response: any) => {
                 console.log(response);
+                lockedBuzzer = response.lockBuzzer
             });
         }
         
