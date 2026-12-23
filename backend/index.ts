@@ -104,7 +104,7 @@ io.on('connection', (socket) => {
   // Cell functions
   socket.on("openCell", (gameID: string, username: string, index: number, cellType: number, callback: any) => {
     // Open a cell for everyone, only on players turn.
-    io.to(gameID).emit("Cell", index, cellType);
+    io.to(gameID).emit("oCell", index, cellType);
     callback?.({
       status: 200
     });
@@ -112,6 +112,7 @@ io.on('connection', (socket) => {
 
   socket.on("closeCell", (gameID: string, username: string, callback: any) => {
     // Close all cells for everyone.
+    io.to(gameID).emit("cCell", index, cellType);
     callback?.({
       status: 404
     });

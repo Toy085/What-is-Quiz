@@ -45,9 +45,13 @@
         lockedBuzzer = false;
     });
 
-    socket.on("Cell", (index: number, cellType: number) => {
+    socket.on("oCell", (index: number, cellType: number) => {
         gameboard?.openCell(index, cellType);
     });
+    
+    socket.on("cCell", (index: number) => {
+        gameboard.lockCell(index);
+    })
 
     function buzz() {
         lockedBuzzer = true;
