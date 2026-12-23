@@ -34,9 +34,10 @@
             });
         }
         
-        gameboard.lockCell(1)
+       gameboard.lockCell(1)
     });
 
+    // Buzzer functions
     socket.on("lockBuzzer", () => {
         lockedBuzzer = true;
     });
@@ -44,14 +45,6 @@
     socket.on("unlockBuzzer", () => {
         lockedBuzzer = false;
     });
-
-    socket.on("oCell", (index: number, cellType: number) => {
-        gameboard?.openCell(index, cellType);
-    });
-    
-    socket.on("cCell", (index: number) => {
-        gameboard.lockCell(index);
-    })
 
     function buzz() {
         lockedBuzzer = true;
@@ -62,10 +55,21 @@
         socket.emit("resetBuzzers", gameID);
     }
 
+    // Cell functions
+    socket.on("oCell", (index: number, cellType: number) => {
+        gameboard?.openCell(index, cellType);
+    });
+    
+    socket.on("cCell", (index: number) => {
+        gameboard.lockCell(index);
+    });
+
     function openCell(index: number, cellType: number) {
         socket.emit("openCell", gameID, username, index, cellType, (response: any) => {
+            console.log(response);
         });
     }
+
     function closeCell() {
         socket.emit("closeCell", gameID, username, (response: any) => {
             console.log(response);
