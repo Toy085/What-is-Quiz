@@ -34,7 +34,7 @@
             });
         }
         
-        //gameboard?.disableCell(1); // wont work :((((
+        gameboard.lockCell(1)
     });
 
     socket.on("lockBuzzer", () => {
