@@ -52,6 +52,17 @@
     function resetBuzzers() {
         socket.emit("resetBuzzers", gameID);
     }
+
+    function openCell() {
+        socket.emit("openCell", gameID, username, (response: any) => {
+            console.log(response);
+        });
+    }
+    function closeCell() {
+        socket.emit("closeCell", gameID, username, (response: any) => {
+            console.log(response);
+        });
+    }
 </script>
 
 <h1 class="text-5xl font-bold m-5 text-center">{host ? "Host" : "Play"}</h1>
