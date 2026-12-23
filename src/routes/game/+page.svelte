@@ -65,7 +65,7 @@
     }
 </script>
 
-<h1 class="text-5xl font-bold m-5 text-center">{host ? "Host" : "Play"}</h1>
+<h1 class="text-5xl font-bold m-5 text-center"><!--{host ? "Host" : "Play"}--></h1>
 
 <h3 class="text-xl ml-10 -mt-5 font-medium text-gray-500">Game ID: {gameID}</h3>
 
