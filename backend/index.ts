@@ -110,11 +110,11 @@ io.on('connection', (socket) => {
     });
   });
 
-  socket.on("closeCell", (gameID: string, username: string, callback: any) => {
+  socket.on("closeCell", (gameID: string, username: string, index: number, callback: any) => {
     // Close all cells for everyone.
-    io.to(gameID).emit("cCell", index, cellType);
+    io.to(gameID).emit("cCell", index);
     callback?.({
-      status: 404
+      status: 200
     });
   });
 
