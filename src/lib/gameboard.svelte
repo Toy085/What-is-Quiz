@@ -57,6 +57,7 @@
 </script>
 
 <div class="flex flex-col items-center relative gap-1.5 m-5">
+  <!--Title Cell-->
   <div class="grid gap-2.5 justify-center grid-cols-[repeat(5,200px)]">
     {#each titleCells as index}
       <button class="flex justify-center items-center rounded-sm w-50 h-min-13 h-max-25 bg-blue-700 transition-all ease-in-out delay-50" class:hover:bg-blue-900={creation} class:cursor-pointer={creation} data-index={index} onclick={() => openCell(index, cellTypes.title)}>
@@ -65,6 +66,7 @@
     {/each}
   </div>
 
+  <!--Cell-->
   <div class="grid gap-2.5 justify-center grid-cols-[repeat(5,200px)]" id="gameBoard">
     {#each cells as index}
       <button type="button" class="flex justify-center items-center cursor-pointer rounded-lg w-50 h-25 bg-blue-600 hover:bg-blue-700 hover:shadow transition-all ease-in-out delay-50" id={"cell" + index} data-index={index} onclick={() => openCell(index, cellTypes.text)}>
