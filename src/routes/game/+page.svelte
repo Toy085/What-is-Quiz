@@ -45,6 +45,10 @@
         lockedBuzzer = false;
     });
 
+    socket.on("Cell", (index: number, cellType: number) => {
+        gameboard?.openCell(index, cellType);
+    });
+
     function buzz() {
         lockedBuzzer = true;
         socket.emit("buzz", username, gameID);
@@ -54,9 +58,8 @@
         socket.emit("resetBuzzers", gameID);
     }
 
-    function openCell() {
-        socket.emit("openCell", gameID, username, (response: any) => {
-            console.log(response);
+    function openCell(index: number, cellType: number) {
+        socket.emit("openCell", gameID, username, index, cellType, (response: any) => {
         });
     }
     function closeCell() {
@@ -71,7 +74,13 @@
 <h3 class="text-xl ml-10 -mt-5 font-medium text-gray-500">Game ID: {gameID}</h3>
 
 {#if inGame}
-    <Gameboard bind:this={gameboard} hosting={host} CategoriesText={categoriesText} QuestionText={questionText}/>
+    <Gameboard 
+        bind:this={gameboard} 
+        hosting={host} 
+        CategoriesText={categoriesText} 
+        QuestionText={questionText}
+        openCell={openCell}
+    />
     {#if !host}
         <button class="bg-red-500 hover:bg-red-700 text-white text-3xl font-bold py-2 px-4 block m-auto rounded cursor-pointer
         disabled:cursor-not-allowed disabled:bg-gray-500" 
