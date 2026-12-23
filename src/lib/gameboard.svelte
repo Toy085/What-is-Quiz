@@ -42,30 +42,15 @@
       : index;
   }
 
-  function onCellClick(index: number, cellType: number): void {
-    if (cellType === cellTypes.title) {
-      if (!creation) return;
-
+  function onCellClick(index: number, cellType: number) {
+    if (creation) {
       editCell(index, cellType);
       return;
     }
 
     if (disabledCells.has(index)) return;
 
-    if (creation) {
-      editCell(index, cellType);
-      return;
-    }
-
-    if (hosting) {
-      activeCell = index;
-      currentCellType = cellTypes.text;
-      onOpenCell?.(index, cellType);
-      return;
-    }
-
-    activeCell = activeCell === index ? null : index;
-    currentCellType = cellTypes.text;
+    onOpenCell?.(index, cellType);
   }
 
   function openCell(index: number, cellType: number): void {
