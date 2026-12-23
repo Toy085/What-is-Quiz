@@ -33,8 +33,6 @@
                 lockedBuzzer = response.lockBuzzer
             });
         }
-        
-       gameboard.lockCell(1)
     });
 
     // Buzzer functions
