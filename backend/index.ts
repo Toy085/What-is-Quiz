@@ -64,7 +64,7 @@ io.on('connection', (socket) => {
     }
   });
   
-  socket.on("join", (gameID: string, username: string, password: string, callback: any) => {
+  socket.on("join", async (gameID: string, username: string, password: string, callback: any) => {
     if (get_game.get(gameID).game_exists == 0) {
       callback?.({
         status: 404,
@@ -73,8 +73,14 @@ io.on('connection', (socket) => {
       
       return;
     }
-    // Do password check
-    //await bcrypt.compare(password, get_game_pwd.get(gameID))
+
+    if (!await bcrypt.compare(password, get_game_pwd.get(gameID).password) && get_game_pwd.get(gameID).password != "") {
+      callback?.({
+        status: 401
+      });
+      return;
+    }
+
     socket.join(gameID);
 
     callback?.({

@@ -59,7 +59,7 @@
     });
     
     socket.on("cCell", (index: number) => {
-        gameboard.lockCell(index);
+        gameboard?.lockCell(index);
     });
 
     function openCell(index: number, cellType: number) {
