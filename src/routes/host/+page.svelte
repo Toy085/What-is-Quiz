@@ -1,5 +1,6 @@
 <script lang="ts">
     import { io } from "socket.io-client";
+    import { goto } from "$app/navigation";
     import { onMount } from "svelte";
 
     const ENDPOINT = 'http://localhost:3000';
@@ -11,10 +12,16 @@
     let Quiz: string = $state("")
 
     onMount(() => {
-        Quiz = localStorage?.getItem('localQuiz');
+        Quiz = localStorage?.getItem('localQuiz') ?? "";
     });
 
     function host() {
+        if (!Quiz) {
+            const a = document.createElement("a");
+            a.href = "/";
+            a.click();
+            return;
+        }
         socket.emit("host", (Quiz), (Teams), (MaxPlayers), (password), (response) => {
             if (response.status === 200) {
                 localStorage?.setItem("playerState", "host");
