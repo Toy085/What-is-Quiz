@@ -85,6 +85,7 @@ io.on('connection', (socket) => {
 
     callback?.({
       status: 200,
+      quiz: get_quiz.get(gameID).quiz,
       lockBuzzer: activeBuzzes.has(gameID) ? true : false
     });
   });
@@ -103,6 +104,7 @@ io.on('connection', (socket) => {
     
     callback?.({
       status: 200,
+      quiz: get_quiz.get(gameID).quiz,
       lockBuzzer: activeBuzzes.has(gameID) ? true : false
     });
   });

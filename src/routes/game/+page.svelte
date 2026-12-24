@@ -31,6 +31,10 @@
             socket.emit("rejoin", gameID, username, (response: any) => {
                 console.log(response);
                 lockedBuzzer = response.lockBuzzer
+                const tempQuiz = JSON.parse(response.quiz);
+                categoriesText = tempQuiz.categoriesText || Array(5).fill("Lorem");
+                questionText = tempQuiz.questionText || Array(25).fill("");
+                localStorage.setItem("localQuiz", response.quiz);
             });
         }
     });

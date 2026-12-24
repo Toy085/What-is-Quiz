@@ -16,6 +16,7 @@
                 localStorage?.setItem("playerState", "play");
                 localStorage?.setItem("username", username);
                 localStorage?.setItem("gameID", gameID);
+                localStorage?.setItem("localQuiz", response.quiz);
                 const a = document.createElement("a");
                 a.href = "/game";
                 a.click();
