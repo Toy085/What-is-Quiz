@@ -1,6 +1,5 @@
 <script lang="ts">
     import { io } from "socket.io-client";
-    import { goto } from "$app/navigation";
     import { onMount } from "svelte";
 
     const ENDPOINT = 'http://localhost:3000';
