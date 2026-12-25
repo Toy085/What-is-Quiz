@@ -24,10 +24,11 @@ const io = new Server(server, {
   // Database
 const db = new DatabaseSync('app.db');
 db.exec('CREATE TABLE IF NOT EXISTS games (gameID TEXT NOT NULL, quiz TEXT NOT NULL, password TEXT, users BLOB NOT NULL, expire_date DATE)');
-db.exec("CREATE TABLE IF NOT EXISTS users (id INTEGER PRIMARY KEY NOT NULL, game_id TEXT NOT NULL, token TEXT NOT NULL UNIQUE, username TEXT, role TEXT NOT NULL CHECK (role IN ('host', 'player')), expire_date TEXT NOT NULL)");
+db.exec("CREATE TABLE IF NOT EXISTS users (id INTEGER PRIMARY KEY NOT NULL, game_id TEXT, token TEXT NOT NULL UNIQUE, username TEXT, role TEXT NOT NULL CHECK (role IN ('host', 'player')), expire_date TEXT NOT NULL)");
 
 // Database functions
 const add_game = db.prepare('INSERT INTO games (gameID, quiz, password, users, expire_date) VALUES (?, ?, ?, ?, ?)');
+const add_user = db.prepare('INSERT INTO users (game_id, token, username, role, expire_date) VALUES (?, ?, ?, ?, ?)');
 
 const get_quiz = db.prepare('SELECT quiz FROM games WHERE gameID = ?');
 const get_game = db.prepare('SELECT EXISTS(SELECT 1 FROM games WHERE gameID = ?) AS game_exists');
@@ -87,7 +88,7 @@ io.on('connection', (socket) => {
       return;
     }
 
-    add_user(username, socket.id);
+    const token = addUser(username, socket.id, gameID, "player");
 
     socket.join(gameID);
 
@@ -183,14 +184,24 @@ function validateToken(token: string) {
 
 // Other functions
 
-function add_user(username: string, socketID: string) {
+function addUser(username: string, socketID: string, gameID: string, role: 'host' | 'player') {
   let jwtSecretKey = process.env.JWT_SECRET_KEY;
   let data = {
     time: Date(),
+    gameID,
+    username,
+    role,
     userId: socketID,
   }
-  
+
   const token = jwt.sign(data, jwtSecretKey);
+
+  const expireDate = new Date();
+  expireDate.setDate(expireDate.getDate() + 1);
+
+  add_user.run(gameID, token, username, role, expireDate);
+
+  return token
 }
 
 function generateGameID() {
