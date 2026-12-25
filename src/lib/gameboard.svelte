@@ -6,8 +6,8 @@
     hosting: boolean;
     QuestionText: Array<string>;
     CategoriesText: Array<string>;
-    openCell: (index: number, cellType: number) => void;
-    lockCell: (cellID: number) => void;
+    openCell?: (index: number, cellType: number) => void;
+    lockCell?: (cellID: number) => void;
   }
 
   let {

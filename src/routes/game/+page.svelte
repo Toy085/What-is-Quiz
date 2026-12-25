@@ -87,6 +87,7 @@
     <Gameboard 
         bind:this={gameboard} 
         hosting={host} 
+        creation={false}
         CategoriesText={categoriesText} 
         QuestionText={questionText}
         openCell={openCell}
