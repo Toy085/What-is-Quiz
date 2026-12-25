@@ -14,6 +14,10 @@
     let username: string = $state("");
     let gameID: string = $state("");
 
+    let teams: Array<Array<string>> = $state([]); // Teams -> Players
+    teams.push(["Teto", "Miku"]);
+    teams.push(["Name", "Name2"]);
+
     const ENDPOINT = 'http://localhost:3000';
     const socket = io(ENDPOINT);
 
@@ -103,3 +107,14 @@
          onclick={resetBuzzers} disabled={!lockedBuzzer}>Unlock Buzzers</button>
     {/if}
 {/if}
+
+<div class="flex flex-row">
+    {#each teams as t, i}
+        <div class="flex flex-col">
+            <h4>Team nr. {i + 1}</h4>
+            {#each t as p}
+                <p>{p}</p>
+            {/each}
+        </div>
+    {/each}
+</div>
