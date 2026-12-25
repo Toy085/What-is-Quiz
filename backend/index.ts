@@ -24,7 +24,7 @@ const io = new Server(server, {
   // Database
 const db = new DatabaseSync('app.db');
 db.exec('CREATE TABLE IF NOT EXISTS games (gameID TEXT NOT NULL, quiz TEXT NOT NULL, password TEXT, users BLOB NOT NULL, expire_date DATE)');
-db.exec("CREATE TABLE IF NOT EXISTS users (id INTEGER PRIMARY KEY NOT NULL, game_id TEXT, token TEXT NOT NULL UNIQUE, username TEXT, role TEXT NOT NULL CHECK (role IN ('host', 'player')), expire_date TEXT NOT NULL)");
+db.exec("CREATE TABLE IF NOT EXISTS users (id INTEGER PRIMARY KEY NOT NULL, game_id TEXT, token TEXT NOT NULL UNIQUE, username TEXT, role TEXT NOT NULL CHECK (role IN ('host', 'player')), expire_date DATE)");
 
 // Database functions
 const add_game = db.prepare('INSERT INTO games (gameID, quiz, password, users, expire_date) VALUES (?, ?, ?, ?, ?)');
@@ -199,7 +199,7 @@ function addUser(username: string, socketID: string, gameID: string, role: 'host
   const expireDate = new Date();
   expireDate.setDate(expireDate.getDate() + 1);
 
-  add_user.run(gameID, token, username, role, expireDate);
+  add_user.run(gameID, token, username, role, expireDate.toISOString());
 
   return token
 }
