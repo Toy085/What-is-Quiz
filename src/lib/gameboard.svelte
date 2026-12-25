@@ -210,4 +210,6 @@
   </div>
 {/if}
 
-<div class="fixed top-0 left-0 w-full h-full bg-black/75 backdrop-blur-lg z-10 hidden" id="blur"></div>
+{#if activeCell !== null}
+  <div class="fixed top-0 left-0 w-full h-full bg-black/75 backdrop-blur-lg z-5"></div>
+{/if}
