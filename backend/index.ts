@@ -36,6 +36,7 @@ const get_game_pwd = db.prepare('SELECT password FROM games WHERE gameID = ?');
 
 const del_game = db.prepare('DELETE FROM games WHERE gameID = ?');
 const del_old_games = db.prepare('DELETE FROM games WHERE expire_date < ?');
+const del_old_users = db.prepare('DELETE FROM users WHERE expire_date < ?');
 
 const activeBuzzes = new Map<string, string>(); // GameID, Username
 const currentCell = new Map<string, {username: string, cellID: string}>(); // GameID, Username, CellID
@@ -48,6 +49,7 @@ io.on('connection', (socket) => {
       const gID = generateGameID();
 
       del_old_games.run(new Date().toISOString());
+      del_old_users.run(new Date().toISOString());
 
       const expireDate = new Date();
       expireDate.setDate(expireDate.getDate() + 1);
@@ -87,6 +89,8 @@ io.on('connection', (socket) => {
       });
       return;
     }
+    
+    del_old_users.run(new Date().toISOString());
 
     const token = addUser(username, socket.id, gameID, "player");
 
