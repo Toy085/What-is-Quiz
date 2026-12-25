@@ -72,8 +72,8 @@
         });
     }
 
-    function closeCell() {
-        socket.emit("closeCell", gameID, username, (response: any) => {
+    function closeCell(index: number) {
+        socket.emit("closeCell", gameID, username, index, (response: any) => {
             console.log(response);
         });
     }
