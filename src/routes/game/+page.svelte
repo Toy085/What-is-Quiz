@@ -63,7 +63,7 @@
     });
     
     socket.on("cCell", (index: number) => {
-        gameboard?.lockCell(index);
+        gameboard?.disableCell(index);
     });
 
     function openCell(index: number, cellType: number) {
@@ -91,6 +91,7 @@
         CategoriesText={categoriesText} 
         QuestionText={questionText}
         openCell={openCell}
+        lockCell={closeCell}
     />
     {#if !host}
         <button class="bg-red-500 hover:bg-red-700 text-white text-3xl font-bold py-2 px-4 block m-auto rounded cursor-pointer

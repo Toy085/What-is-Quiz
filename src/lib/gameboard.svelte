@@ -92,6 +92,14 @@
     activeCell = null;
   }
 
+  function requestCloseCell(): void {
+    if (activeCell === null) return;
+
+    const index = activeCell;
+    onLockCell?.(index);
+    closeEditCell();
+  }
+
   function handleKeydown(event: KeyboardEvent): void {
     if (event.key === "Escape") {
       closeEditCell();
@@ -171,7 +179,7 @@
       <button
         type="button"
         class="absolute top-0 right-0"
-        onclick={closeEditCell}
+        onclick={requestCloseCell}
         aria-label="Close question"
       >
         <img alt="close" src={closeIcon} class="w-12" />
