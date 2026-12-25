@@ -1,4 +1,6 @@
 const express = require('express');
+const jwt = require('jsonwebtoken');
+const dotenv = require('dotenv');
 const http = require('http');
 const { Server } = require('socket.io');
 const { DatabaseSync } = require('node:sqlite');
@@ -8,7 +10,9 @@ const bcrypt = require('bcryptjs');
 const app = express();
 app.use(cors());
 
-let PORT = 3000;
+dotenv.config();
+
+let PORT = process.env.PORT || 3000;
 
 const server = http.createServer(app);
 const io = new Server(server, {
@@ -82,6 +86,8 @@ io.on('connection', (socket) => {
       });
       return;
     }
+
+    add_user(username, socket.id);
 
     socket.join(gameID);
 
@@ -157,7 +163,36 @@ io.on('connection', (socket) => {
 server.listen(PORT, () => {
   console.log(`Server running at http://localhost:${PORT}`);
 });
+
+// Token functions
+function validateToken(token: string) {
+  let jwtSecretKey = process.env.JWT_SECRET_KEY;
+
+  try {
+    const verified = jwt.verify(token, jwtSecretKey);
+    if (verified) {
+      return 200;
+    } else {
+      return 401;
+    }
+    } catch (error) {
+      console.log(error)
+      return 401;
+    }
+}
+
 // Other functions
+
+function add_user(username: string, socketID: string) {
+  let jwtSecretKey = process.env.JWT_SECRET_KEY;
+  let data = {
+    time: Date(),
+    userId: socketID,
+  }
+  
+  const token = jwt.sign(data, jwtSecretKey);
+}
+
 function generateGameID() {
   let gID: string = "";
   let characters: string = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
