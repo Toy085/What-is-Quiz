@@ -20,6 +20,8 @@ const io = new Server(server, {
   // Database
 const db = new DatabaseSync('app.db');
 db.exec('CREATE TABLE IF NOT EXISTS games (gameID TEXT NOT NULL, quiz TEXT NOT NULL, password TEXT, users BLOB NOT NULL, expire_date DATE)');
+db.exec("CREATE TABLE IF NOT EXISTS users (id INTEGER PRIMARY KEY NOT NULL, game_id TEXT NOT NULL, token TEXT NOT NULL UNIQUE, username TEXT, role TEXT NOT NULL CHECK (role IN ('host', 'player')), expire_date TEXT NOT NULL)");
+
 // Database functions
 const add_game = db.prepare('INSERT INTO games (gameID, quiz, password, users, expire_date) VALUES (?, ?, ?, ?, ?)');
 
