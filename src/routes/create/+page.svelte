@@ -86,7 +86,12 @@
 <h1 class="text-2xl font-bold m-4 text-center">Hello!</h1>
 
 {#if creationMode}
-    <Gameboard creation={true} bind:QuestionText={questionText} bind:CategoriesText={categoriesText} />
+    <Gameboard 
+        hosting={false} 
+        creation={true} 
+        bind:QuestionText={questionText} 
+        bind:CategoriesText={categoriesText} 
+    />
 
     <div class="flex justify-center items-center m-auto w-[85vw]">
         <button onclick={saveQuiz} class="bg-blue-500 hover:bg-blue-700 m-auto inline text-white font-bold p-2 rounded cursor-pointer">Save Quiz</button>
