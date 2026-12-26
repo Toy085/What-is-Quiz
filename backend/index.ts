@@ -128,15 +128,36 @@ io.on('connection', (socket) => {
 
   // Cell functions
   socket.on("openCell", (gameID: string, token: string, index: number, cellType: number, callback: any) => {
-    // Open a cell for everyone, only on players turn.
+    const verify = validateToken(token);
+
+    if (verify.gameID != gameID || verify.role != "host") {
+      callback?.({
+        status: 200
+      });
+      
+      return;
+    }
+
     io.to(gameID).emit("oCell", index, cellType);
+    
     callback?.({
       status: 200
     });
   });
 
   socket.on("closeCell", (gameID: string, token: string, index: number, callback: any) => {
+    const verify = validateToken(token);
+
+    if (verify.gameID != gameID || verify.role != "host") {
+      callback?.({
+        status: 200
+      });
+
+      return;
+    }
+
     io.to(gameID).emit("cCell", index);
+
     callback?.({
       status: 200
     });
@@ -152,6 +173,7 @@ io.on('connection', (socket) => {
 
       return; 
     }
+
     const verify = validateToken(token);
 
     if (verify.gameID != gameID) {
