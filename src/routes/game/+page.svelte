@@ -49,7 +49,7 @@
             });
         }
     });
-    
+
     onDestroy(() => {
         socket.disconnect();
     });
@@ -138,10 +138,10 @@
     {/if}
 {/if}
 
-<div class="flex flex-row">
+<div class="flex flex-row justify-evenly">
     {#each teams as t, i}
-        <div class="flex flex-col">
-            <h4>Team nr. {i + 1}</h4>
+        <div class="flex flex-col p-2 bg-gray-200/50 rounded shadow" id={"teamBox"+i}>
+            <h4 class="font-bold">Team nr. {i + 1}</h4>
             {#each t as p}
                 <p>{p}</p>
             {/each}
