@@ -106,7 +106,7 @@ io.on('connection', (socket) => {
     });
   });
   
-  socket.on("rejoin", (gameID: string, username: string, callback: any) => {
+  socket.on("rejoin", (gameID: string, token: string, callback: any) => {
     if (get_game.get(gameID).game_exists == 0) {
       callback?.({
         status: 404,
@@ -126,7 +126,7 @@ io.on('connection', (socket) => {
   });
 
   // Cell functions
-  socket.on("openCell", (gameID: string, username: string, index: number, cellType: number, callback: any) => {
+  socket.on("openCell", (gameID: string, token: string, index: number, cellType: number, callback: any) => {
     // Open a cell for everyone, only on players turn.
     io.to(gameID).emit("oCell", index, cellType);
     callback?.({
@@ -134,7 +134,7 @@ io.on('connection', (socket) => {
     });
   });
 
-  socket.on("closeCell", (gameID: string, username: string, index: number, callback: any) => {
+  socket.on("closeCell", (gameID: string, token: string, index: number, callback: any) => {
     io.to(gameID).emit("cCell", index);
     callback?.({
       status: 200
@@ -142,7 +142,7 @@ io.on('connection', (socket) => {
   });
 
   // Buzzer functions
-  socket.on("buzz", (username: string, gameID: string, callback: any) => {
+  socket.on("buzz", (token: string, gameID: string, callback: any) => {
     if ( activeBuzzes.has(gameID) ) {
       callback?.({
         status: 429,
@@ -159,7 +159,7 @@ io.on('connection', (socket) => {
     });
   });
 
-  socket.on("resetBuzzers", (gameID: string, callback: any) => {
+  socket.on("resetBuzzers", (gameID: string, token: string, callback: any) => {
     activeBuzzes.delete(gameID);
     io.to(gameID).emit("unlockBuzzer");
     callback?.({

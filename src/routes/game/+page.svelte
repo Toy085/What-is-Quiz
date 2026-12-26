@@ -32,7 +32,8 @@
         }
 
         if (gameID !== "") {
-            socket.emit("rejoin", gameID, username, (response: any) => {
+            const token = getCookie("token");
+            socket.emit("rejoin", gameID, token, (response: any) => {
                 console.log(response);
                 lockedBuzzer = response.lockBuzzer
                 const tempQuiz = JSON.parse(response.quiz);
@@ -53,12 +54,13 @@
     });
 
     function buzz() {
-        lockedBuzzer = true;
-        socket.emit("buzz", username, gameID);
+        const token = getCookie("token");
+        socket.emit("buzz", token, gameID);
     }
 
     function resetBuzzers() {
-        socket.emit("resetBuzzers", gameID);
+        const token = getCookie("token");
+        socket.emit("resetBuzzers", gameID, token);
     }
 
     // Cell functions
@@ -71,15 +73,33 @@
     });
 
     function openCell(index: number, cellType: number) {
-        socket.emit("openCell", gameID, username, index, cellType, (response: any) => {
+        const token = getCookie("token");
+        socket.emit("openCell", gameID, token, index, cellType, (response: any) => {
             console.log(response);
         });
     }
 
     function closeCell(index: number) {
-        socket.emit("closeCell", gameID, username, index, (response: any) => {
+        const token = getCookie("token");
+        socket.emit("closeCell", gameID, token, index, (response: any) => {
             console.log(response);
         });
+    }
+
+    function getCookie(cname: string) {
+        let decodedCookie = decodeURIComponent(document.cookie);
+        let ca = decodedCookie.split(';');
+        let name = cname + "=";
+        for(let i = 0; i <ca.length; i++) {
+            let c = ca[i];
+            while (c.charAt(0) == ' ') {
+                c = c.substring(1);
+            }
+            if (c.indexOf(name) == 0) {
+                return c.substring(name.length, c.length);
+            }
+        }
+        return "";
     }
 </script>
 
