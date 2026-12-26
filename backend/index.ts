@@ -160,6 +160,16 @@ io.on('connection', (socket) => {
   });
 
   socket.on("resetBuzzers", (gameID: string, token: string, callback: any) => {
+    const verify = validateToken(token);
+
+    if (!verify || verify.gameID != gameID || verify.role != "host") {
+      callback?.({
+        status: 401
+      });
+      console.log(token);
+      return;
+    }
+
     activeBuzzes.delete(gameID);
     io.to(gameID).emit("unlockBuzzer");
     callback?.({
