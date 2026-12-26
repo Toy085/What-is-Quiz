@@ -33,6 +33,7 @@ const add_user = db.prepare('INSERT INTO users (game_id, token, username, role, 
 const get_quiz = db.prepare('SELECT quiz FROM games WHERE gameID = ?');
 const get_game = db.prepare('SELECT EXISTS(SELECT 1 FROM games WHERE gameID = ?) AS game_exists');
 const get_game_pwd = db.prepare('SELECT password FROM games WHERE gameID = ?');
+const get_user_by_token = db.prepare('SELECT * FROM users WHERE token = ?');
 
 const del_game = db.prepare('DELETE FROM games WHERE gameID = ?');
 const del_old_games = db.prepare('DELETE FROM games WHERE expire_date < ?');
@@ -153,7 +154,7 @@ io.on('connection', (socket) => {
     }
 
     io.to(gameID).emit("lockBuzzer");
-    activeBuzzes.set(gameID, username);
+    activeBuzzes.set(gameID, token);
     callback?.({
       status: 200
     });
