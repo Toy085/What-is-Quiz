@@ -147,6 +147,7 @@ io.on('connection', (socket) => {
     callback?.({
       status: 200,
       quiz: get_quiz.get(gameID).quiz,
+      playerState: verify.role,
       lockBuzzer: activeBuzzes.has(gameID) ? true : false
     });
   });

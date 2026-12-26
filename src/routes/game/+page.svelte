@@ -45,6 +45,7 @@
                 categoriesText = tempQuiz.categoriesText || Array(5).fill("Lorem");
                 questionText = tempQuiz.questionText || Array(25).fill("");
                 localStorage.setItem("localQuiz", response.quiz);
+                host = response.playerState == "host" ? true : false;
             });
         }
     });
