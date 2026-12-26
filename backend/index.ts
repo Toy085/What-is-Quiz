@@ -143,6 +143,14 @@ io.on('connection', (socket) => {
 
       return;
     }
+    
+    if (user.gameID != gameID || verify.gameID != gameID) {
+      callback?.({
+        status: 401
+      });
+
+      return;
+    }
 
     socket.join(gameID);
     
