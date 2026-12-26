@@ -34,7 +34,12 @@
         if (gameID !== "") {
             const token = getCookie("token");
             socket.emit("rejoin", gameID, token, (response: any) => {
-                console.log(response);
+                if (response.status != 200) {
+                    const a = document.createElement("a");
+                    a.href = "/";
+                    a.click();
+                    return;
+                }
                 lockedBuzzer = response.lockBuzzer
                 const tempQuiz = JSON.parse(response.quiz);
                 categoriesText = tempQuiz.categoriesText || Array(5).fill("Lorem");
