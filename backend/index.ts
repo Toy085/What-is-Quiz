@@ -59,6 +59,9 @@ io.on('connection', (socket) => {
 
       add_game.run(gID, quiz, hashedPassword, "", expireDate.toISOString());
       const token = addUser("host", socket.id, gID, "host");
+      if (!token) {
+        console.log("Fix ", token);
+      }
       socket.join(gID);
       activeBuzzes.set(gID, "host");
 
@@ -96,6 +99,9 @@ io.on('connection', (socket) => {
     del_old_users.run(new Date().toISOString());
 
     const token = addUser(username, socket.id, gameID, "player");
+    if (!token) {
+      console.log("Fix ", token);
+    }
 
     socket.join(gameID);
 
@@ -120,6 +126,14 @@ io.on('connection', (socket) => {
     const verify = validateToken(token);
     const user = get_user_by_token.get(token);
 
+    if (!verify || !user) {
+      callback?.({
+        status: 401
+      });
+
+      return;
+    }
+
     if (user.gameID != verify.gameID) {
       callback?.({
         status: 401
@@ -140,6 +154,13 @@ io.on('connection', (socket) => {
   // Cell functions
   socket.on("openCell", (gameID: string, token: string, index: number, cellType: number, callback: any) => {
     const verify = validateToken(token);
+    if (!verify) {
+      callback?.({
+        status: 401
+      });
+
+      return;
+    }
 
     if (verify.gameID != gameID || verify.role != "host") {
       callback?.({
@@ -158,6 +179,14 @@ io.on('connection', (socket) => {
 
   socket.on("closeCell", (gameID: string, token: string, index: number, callback: any) => {
     const verify = validateToken(token);
+
+    if (!verify) {
+      callback?.({
+        status: 401
+      });
+
+      return;
+    }
 
     if (verify.gameID != gameID || verify.role != "host") {
       callback?.({
@@ -187,6 +216,14 @@ io.on('connection', (socket) => {
 
     const verify = validateToken(token);
 
+    if (!verify) {
+      callback?.({
+        status: 401
+      });
+
+      return;
+    }
+
     if (verify.gameID != gameID) {
       callback?.({
         status: 401
@@ -204,6 +241,14 @@ io.on('connection', (socket) => {
 
   socket.on("resetBuzzers", (gameID: string, token: string, callback: any) => {
     const verify = validateToken(token);
+
+    if (!verify) {
+      callback?.({
+        status: 401
+      });
+
+      return;
+    }
 
     if (!verify || verify.gameID != gameID || verify.role != "host") {
       callback?.({
