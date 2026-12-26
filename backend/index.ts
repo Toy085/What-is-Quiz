@@ -166,7 +166,6 @@ io.on('connection', (socket) => {
       callback?.({
         status: 401
       });
-      console.log(token);
       return;
     }
 
