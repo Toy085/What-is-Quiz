@@ -42,6 +42,8 @@ const del_old_users = db.prepare('DELETE FROM users WHERE expire_date < ?');
 const activeBuzzes = new Map<string, string>(); // GameID, Username
 const currentCell = new Map<string, {username: string, cellID: string}>(); // GameID, Username, CellID
 
+let teamsInGames = new Map<string, Array<Array<string>>>(); // GameID -> Teams -> Players
+
 io.on('connection', (socket) => {
   console.log(`User connected: ${socket.id}`);
 
@@ -316,7 +318,7 @@ function generateGameID() {
   let gID: string = "";
   let characters: string = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 
-  for (let i = 0; i < 3; i++) { gID += getRandomInt(9); }
+  for (let i = 0; i < 3; i++) { gID += getRandomInt(10); }
   for (let i = 0; i < 3; i++) { gID += characters.charAt(Math.floor(Math.random() * characters.length)); }
 
   return gID

@@ -1,5 +1,5 @@
 <script lang="ts">
-    import { onMount } from 'svelte';
+    import { onMount, onDestroy } from 'svelte';
     import { io } from 'socket.io-client';
     import Gameboard from '$lib/gameboard.svelte';
 
@@ -48,6 +48,10 @@
                 host = response.playerState == "host" ? true : false;
             });
         }
+    });
+    
+    onDestroy(() => {
+        socket.disconnect();
     });
 
     // Buzzer functions

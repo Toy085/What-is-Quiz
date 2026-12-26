@@ -1,4 +1,5 @@
 <script lang="ts">
+    import { onDestroy } from 'svelte';
     import { io } from "socket.io-client";
     import Returnbutton from "$lib/assets/returnbutton.svelte";
 
@@ -20,12 +21,16 @@
                 localStorage?.setItem("localQuiz", response.quiz);
                 const a = document.createElement("a");
                 a.href = "/game";
+                socket.disconnect();
                 a.click();
             } else {
                 return response.status;
             }
         })
     }
+    onDestroy(() => {
+        socket.disconnect();
+    });
 </script>
 
 <h1 class="text-4xl text-center font-bold m-5">Join a Game!</h1>

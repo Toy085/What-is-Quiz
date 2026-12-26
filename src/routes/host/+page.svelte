@@ -1,6 +1,6 @@
 <script lang="ts">
     import { io } from "socket.io-client";
-    import { onMount } from "svelte";
+    import { onMount, onDestroy } from "svelte";
 
     const ENDPOINT = 'http://localhost:3000';
     const socket = io(ENDPOINT);
@@ -18,6 +18,7 @@
         if (!Quiz) {
             const a = document.createElement("a");
             a.href = "/";
+            socket.disconnect();
             a.click();
             return;
         }
@@ -28,12 +29,16 @@
                 localStorage?.setItem("gameID", response.gameID);
                 const a = document.createElement("a");
                 a.href = "/game";
+                socket.disconnect();
                 a.click();
             } else {
                 return response.status;
             }
         })
     }
+    onDestroy(() => {
+        socket.disconnect();
+    });
 </script>
 
 <h1 class="text-6xl font-bold m-5 text-center">Host</h1>
