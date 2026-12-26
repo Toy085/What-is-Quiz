@@ -152,6 +152,15 @@ io.on('connection', (socket) => {
 
       return; 
     }
+    const verify = validateToken(token);
+
+    if (verify.gameID != gameID) {
+      callback?.({
+        status: 401
+      });
+
+      return;
+    }
 
     io.to(gameID).emit("lockBuzzer");
     activeBuzzes.set(gameID, token);
