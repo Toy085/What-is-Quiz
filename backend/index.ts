@@ -117,6 +117,17 @@ io.on('connection', (socket) => {
       return;
     }
 
+    const verify = validateToken(token);
+    const user = get_user_by_token.get(token);
+
+    if (user.gameID != verify.gameID) {
+      callback?.({
+        status: 401
+      });
+      
+      return;
+    }
+
     socket.join(gameID);
     
     callback?.({
@@ -139,7 +150,7 @@ io.on('connection', (socket) => {
     }
 
     io.to(gameID).emit("oCell", index, cellType);
-    
+
     callback?.({
       status: 200
     });
