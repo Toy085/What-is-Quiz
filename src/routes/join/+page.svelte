@@ -13,6 +13,7 @@
         if (username.length === 0) {return;}
         socket.emit("join", (gameID), (username), (password), (response) => {
             if (response.status === 200) {
+                document.cookie = "token=" + response.token;
                 localStorage?.setItem("playerState", "play");
                 localStorage?.setItem("username", username);
                 localStorage?.setItem("gameID", gameID);

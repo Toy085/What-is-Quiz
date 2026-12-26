@@ -57,11 +57,13 @@ io.on('connection', (socket) => {
       const hashedPassword = password ? await bcrypt.hash(password, 10) : "";
 
       add_game.run(gID, quiz, hashedPassword, "", expireDate.toISOString());
+      const token = addUser("host", socket.id, gID, "host");
       socket.join(gID);
       activeBuzzes.set(gID, "host");
 
       callback?.({
         status: 200,
+        token: token,
         gameID: gID
       });
     } catch (error) {
@@ -99,6 +101,7 @@ io.on('connection', (socket) => {
     callback?.({
       status: 200,
       quiz: get_quiz.get(gameID).quiz,
+      token: token,
       lockBuzzer: activeBuzzes.has(gameID) ? true : false
     });
   });
