@@ -174,21 +174,24 @@ server.listen(PORT, () => {
 
 // Token functions
 function validateToken(token: string) {
-  let jwtSecretKey = process.env.JWT_SECRET_KEY;
+  const secret = process.env.JWT_SECRET_KEY;
+
+  if (!secret || !token) return null;
 
   try {
-    const verified = jwt.verify(token, jwtSecretKey);
-    if (verified) {
-      return 200;
-    } else {
-      return 401;
-    }
-    } catch (error) {
-      console.log(error)
-      return 401;
-    }
-}
+    const payload = jwt.verify(token, secret, {
+      algorithms: ["HS256"]
+    });
 
+    if (typeof payload === "string") return null;
+    if (typeof payload.gameID !== "string") return null;
+    if (payload.role !== "host" && payload.role !== "player") return null;
+
+    return payload;
+  } catch {
+    return null;
+  }
+}
 // Other functions
 
 function addUser(username: string, socketID: string, gameID: string, role: 'host' | 'player') {
@@ -201,7 +204,7 @@ function addUser(username: string, socketID: string, gameID: string, role: 'host
     userId: socketID,
   }
 
-  const token = jwt.sign(data, jwtSecretKey);
+  const token = jwt.sign(data, jwtSecretKey, { expiresIn: "1d" });
 
   const expireDate = new Date();
   expireDate.setDate(expireDate.getDate() + 1);
