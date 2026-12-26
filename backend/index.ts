@@ -124,7 +124,7 @@ io.on('connection', (socket) => {
       callback?.({
         status: 401
       });
-      
+
       return;
     }
 
@@ -143,7 +143,7 @@ io.on('connection', (socket) => {
 
     if (verify.gameID != gameID || verify.role != "host") {
       callback?.({
-        status: 200
+        status: 401
       });
       
       return;
@@ -161,7 +161,7 @@ io.on('connection', (socket) => {
 
     if (verify.gameID != gameID || verify.role != "host") {
       callback?.({
-        status: 200
+        status: 401
       });
 
       return;
