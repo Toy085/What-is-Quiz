@@ -1,3 +1,5 @@
+import { verify } from "node:crypto";
+
 const express = require('express');
 const jwt = require('jsonwebtoken');
 const dotenv = require('dotenv');
@@ -166,7 +168,31 @@ io.on('connection', (socket) => {
       lockBuzzer: activeBuzzes.has(gameID) ? true : false
     });
   });
+  // Teams functions
+  socket.on("setTeams", (gameID: string, token: string, teams: Array<Array<typeof player>>, callback: any) => {
+    const verify = validateToken(token);
 
+    if (!verify) {
+      callback?.({
+        status: 401
+      });
+
+      return;
+    }
+
+    if (!verify || verify.gameID != gameID || verify.role != "host") {
+      callback?.({
+        status: 401
+      });
+      return;
+    }
+
+    teamsInGames.set(gameID, teams);
+    
+    callback?.({
+      status: 200
+    })
+  })
   socket.on("getTeams", (gameID: string, callback: any) => {
     callback?.({
       status: 200,
