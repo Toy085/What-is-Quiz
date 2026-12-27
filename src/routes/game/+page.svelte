@@ -6,6 +6,12 @@
     let inGame: boolean = true;
     let host: boolean = $state(false);
     let lockedBuzzer: boolean = $state(true);
+    let buzzed: number = $state(0);
+
+    const player = {
+        username: "",
+        id: 0,
+    }
 
     let categoriesText = $state<string[]>(Array(5).fill("Lorem"));
     let questionText = $state<string[]>(Array(25).fill(""));
@@ -14,9 +20,7 @@
     let username: string = $state("");
     let gameID: string = $state("");
 
-    let teams: Array<Array<string>> = $state([]); // Teams -> Players
-    teams.push(["Teto", "Miku"]);
-    teams.push(["Name", "Name2"]);
+    let teams: Array<Array<typeof player>> = $state([]); // Teams -> Players
 
     const ENDPOINT = 'http://localhost:3000';
     const socket = io(ENDPOINT);
@@ -55,8 +59,9 @@
     });
 
     // Buzzer functions
-    socket.on("lockBuzzer", () => {
+    socket.on("lockBuzzer", (user: string, response: any) => {
         lockedBuzzer = true;
+        buzzed = user;
     });
 
     socket.on("unlockBuzzer", () => {
@@ -143,7 +148,7 @@
         <div class="flex flex-col p-2 bg-gray-200/50 rounded shadow" id={"teamBox"+i}>
             <h4 class="font-bold">Team nr. {i + 1}</h4>
             {#each t as p}
-                <p>{p}</p>
+                <p>{p.username}</p>
             {/each}
         </div>
     {/each}
