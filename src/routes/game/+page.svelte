@@ -3,7 +3,7 @@
     import { io } from 'socket.io-client';
     import Gameboard from '$lib/gameboard.svelte';
 
-    let inGame: boolean = true;
+    let inGame: boolean = $state(false);
     let host: boolean = $state(false);
     let lockedBuzzer: boolean = $state(true);
     let buzzed: number = $state(0);
@@ -58,8 +58,12 @@
         socket.disconnect();
     });
 
+    function startGame() {
+        inGame = true;
+    }
+
     // Buzzer functions
-    socket.on("lockBuzzer", (user: string, response: any) => {
+    socket.on("lockBuzzer", (user: number, response: any) => {
         lockedBuzzer = true;
         buzzed = user;
     });
@@ -141,15 +145,20 @@
         disabled:cursor-not-allowed disabled:bg-gray-500"
          onclick={resetBuzzers} disabled={!lockedBuzzer}>Unlock Buzzers</button>
     {/if}
+    <div class="flex flex-row justify-evenly">
+        {#each teams as t, i}
+            <div class="flex flex-col p-2 bg-gray-200/50 rounded shadow" id={"teamBox"+i}>
+                <h4 class="font-bold">Team nr. {i + 1}</h4>
+                {#each t as p}
+                    <p>{p.username}</p>
+                {/each}
+            </div>
+        {/each}
+    </div>
+{:else}
+    <h1>{host ? "Configure the teams" : "Waiting for host to start"}</h1>
+    {#if host}
+        <button onclick={startGame} class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded cursor-pointer">Play</button>
+    {/if}
 {/if}
 
-<div class="flex flex-row justify-evenly">
-    {#each teams as t, i}
-        <div class="flex flex-col p-2 bg-gray-200/50 rounded shadow" id={"teamBox"+i}>
-            <h4 class="font-bold">Team nr. {i + 1}</h4>
-            {#each t as p}
-                <p>{p.username}</p>
-            {/each}
-        </div>
-    {/each}
-</div>
