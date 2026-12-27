@@ -156,9 +156,11 @@
         {/each}
     </div>
 {:else}
-    <h1>{host ? "Configure the teams" : "Waiting for host to start"}</h1>
-    {#if host}
-        <button onclick={startGame} class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded cursor-pointer">Play</button>
-    {/if}
+    <div class="flex flex-col gap-2 justify-center items-center">
+        <h1 class="text-5xl font-bold m-5 text-center">{host ? "Configure the teams" : "Waiting for host to start"}</h1>
+        {#if host}
+            <button onclick={startGame} class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded cursor-pointer">Play</button>
+        {/if}
+    </div>
 {/if}
 
