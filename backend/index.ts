@@ -42,7 +42,12 @@ const del_old_users = db.prepare('DELETE FROM users WHERE expire_date < ?');
 const activeBuzzes = new Map<string, string>(); // GameID, Username
 const currentCell = new Map<string, {username: string, cellID: string}>(); // GameID, Username, CellID
 
-let teamsInGames = new Map<string, Array<Array<string>>>(); // GameID -> Teams -> Players
+const player = {
+        username: "",
+        id: 0,
+    }
+
+let teamsInGames = new Map<string, Array<Array<typeof player>>>(); // GameID -> Teams -> Players
 
 io.on('connection', (socket) => {
   console.log(`User connected: ${socket.id}`);
