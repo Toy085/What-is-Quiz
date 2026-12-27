@@ -244,7 +244,7 @@ io.on('connection', (socket) => {
       return;
     }
 
-    io.to(gameID).emit("lockBuzzer", user.username);
+    io.to(gameID).emit("lockBuzzer", user.id);
     activeBuzzes.set(gameID, user.id);
     callback?.({
       status: 200
