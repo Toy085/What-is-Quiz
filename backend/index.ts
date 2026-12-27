@@ -27,7 +27,7 @@ db.exec('CREATE TABLE IF NOT EXISTS games (gameID TEXT NOT NULL, quiz TEXT NOT N
 db.exec("CREATE TABLE IF NOT EXISTS users (id INTEGER PRIMARY KEY NOT NULL, gameID TEXT, token TEXT NOT NULL UNIQUE, username TEXT, role TEXT NOT NULL CHECK (role IN ('host', 'player')), expire_date DATE)");
 
 // Database functions
-const add_game = db.prepare('INSERT INTO games (gameID, quiz, password, users, expire_date) VALUES (?, ?, ?, ?, ?)');
+const add_game = db.prepare('INSERT INTO games (gameID, quiz, password, users, MaxPlayers, Teams, expire_date) VALUES (?, ?, ?, ?, ?, ?, ?)');
 const add_user = db.prepare('INSERT INTO users (gameID, token, username, role, expire_date) VALUES (?, ?, ?, ?, ?)');
 
 const get_quiz = db.prepare('SELECT quiz FROM games WHERE gameID = ?');
@@ -64,7 +64,7 @@ io.on('connection', (socket) => {
 
       const hashedPassword = password ? await bcrypt.hash(password, 10) : "";
 
-      add_game.run(gID, quiz, hashedPassword, "", expireDate.toISOString());
+      add_game.run(gID, quiz, hashedPassword, "", maxUsers, teams, expireDate.toISOString());
       const token = addUser("host", socket.id, gID, "host");
       if (!token) {
         console.log("Fix ", token);
