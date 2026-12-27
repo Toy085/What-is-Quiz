@@ -23,7 +23,7 @@ const io = new Server(server, {
 });
   // Database
 const db = new DatabaseSync('app.db');
-db.exec('CREATE TABLE IF NOT EXISTS games (gameID TEXT NOT NULL, quiz TEXT NOT NULL, password TEXT, users BLOB NOT NULL, expire_date DATE)');
+db.exec('CREATE TABLE IF NOT EXISTS games (gameID TEXT NOT NULL, quiz TEXT NOT NULL, password TEXT, users BLOB NOT NULL, MaxPlayers NUMBER NOT NULL, Teams TEXT, expire_date DATE)');
 db.exec("CREATE TABLE IF NOT EXISTS users (id INTEGER PRIMARY KEY NOT NULL, gameID TEXT, token TEXT NOT NULL UNIQUE, username TEXT, role TEXT NOT NULL CHECK (role IN ('host', 'player')), expire_date DATE)");
 
 // Database functions
@@ -226,8 +226,9 @@ io.on('connection', (socket) => {
     }
 
     const verify = validateToken(token);
+    const user = get_user_by_token.get(token);
 
-    if (!verify) {
+    if (!verify || !user) {
       callback?.({
         status: 401
       });
@@ -235,7 +236,7 @@ io.on('connection', (socket) => {
       return;
     }
 
-    if (verify.gameID != gameID) {
+    if (verify.gameID != gameID || user.gameID != gameID || verify.gameID != user.gameID) {
       callback?.({
         status: 401
       });
@@ -243,8 +244,8 @@ io.on('connection', (socket) => {
       return;
     }
 
-    io.to(gameID).emit("lockBuzzer");
-    activeBuzzes.set(gameID, token);
+    io.to(gameID).emit("lockBuzzer", user.username);
+    activeBuzzes.set(gameID, user.id);
     callback?.({
       status: 200
     });
