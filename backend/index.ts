@@ -43,9 +43,9 @@ const activeBuzzes = new Map<string, string>(); // GameID, Username
 const currentCell = new Map<string, {username: string, cellID: string}>(); // GameID, Username, CellID
 
 const player = {
-        username: "",
-        id: 0,
-    }
+  username: "",
+  id: 0,
+}
 
 let teamsInGames = new Map<string, Array<Array<typeof player>>>(); // GameID -> Teams -> Players
 
@@ -164,6 +164,13 @@ io.on('connection', (socket) => {
       quiz: get_quiz.get(gameID).quiz,
       playerState: verify.role,
       lockBuzzer: activeBuzzes.has(gameID) ? true : false
+    });
+  });
+
+  socket.on("getTeams", (gameID: string, callback: any) => {
+    callback?.({
+      status: 200,
+      teams: teamsInGames.get(gameID)
     });
   });
 
