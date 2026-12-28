@@ -2,6 +2,7 @@
     import { onMount, onDestroy } from 'svelte';
     import { io } from 'socket.io-client';
     import Gameboard from '$lib/gameboard.svelte';
+    import { PUBLIC_BACKEND_URL } from '$env/static/public';
 
     let inGame: boolean = $state(false);
     let host: boolean = $state(false);
@@ -22,7 +23,7 @@
 
     let teams: Array<Array<typeof player>> = $state([]); // Teams -> Players
 
-    const ENDPOINT = 'http://localhost:3000';
+    const ENDPOINT = PUBLIC_BACKEND_URL;
     const socket = io(ENDPOINT);
 
     onMount(() => {

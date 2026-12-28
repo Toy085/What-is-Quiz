@@ -1,8 +1,9 @@
 <script lang="ts">
     import { io } from "socket.io-client";
     import { onMount, onDestroy } from "svelte";
+    import { PUBLIC_BACKEND_URL } from '$env/static/public';
 
-    const ENDPOINT = 'http://localhost:3000';
+    const ENDPOINT = PUBLIC_BACKEND_URL;
     const socket = io(ENDPOINT);
 
     let Teams: number = $state(2)
