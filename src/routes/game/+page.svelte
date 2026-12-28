@@ -21,7 +21,7 @@
     let username: string = $state("");
     let gameID: string = $state("");
 
-    let teams: Array<Array<typeof player>> = $state([]); // Teams -> Players
+    let teams: Array<Array<typeof player>> = $state([[]]); // Teams -> Players
 
     const ENDPOINT = PUBLIC_BACKEND_URL;
     const socket = io(ENDPOINT);
@@ -62,6 +62,13 @@
     function startGame() {
         inGame = true;
     }
+
+    socket.on("newPlayer", () => {
+        socket.emit("getTeams", gameID, (response: any) => {
+            if (response.status != 200) { return; }
+            teams = response.teams
+        })
+    })
 
     // Buzzer functions
     socket.on("lockBuzzer", (user: number, response: any) => {

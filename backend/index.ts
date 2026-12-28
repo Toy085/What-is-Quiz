@@ -121,6 +121,8 @@ io.on('connection', (socket) => {
     });
     teamsInGames.set(gameID, team);
 
+    io.to(gameID).emit("newPlayer");
+
     callback?.({
       status: 200,
       quiz: get_quiz.get(gameID).quiz,
