@@ -112,6 +112,13 @@ io.on('connection', (socket) => {
 
     socket.join(gameID);
 
+    const team = teamsInGames.get(gameID) ?? [[]];
+    team[0].push({
+      username,
+      id: get_user_by_token.get(token).id
+    });
+    teamsInGames.set(gameID, team);
+
     callback?.({
       status: 200,
       quiz: get_quiz.get(gameID).quiz,
