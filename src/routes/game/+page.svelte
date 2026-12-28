@@ -53,6 +53,11 @@
                 host = response.playerState == "host" ? true : false;
             });
         }
+        
+        socket.emit("getTeams", gameID, (response: any) => {
+            if (response.status != 200) { return; }
+            teams = response.teams
+        });
     });
 
     onDestroy(() => {
@@ -67,8 +72,8 @@
         socket.emit("getTeams", gameID, (response: any) => {
             if (response.status != 200) { return; }
             teams = response.teams
-        })
-    })
+        });
+    });
 
     // Buzzer functions
     socket.on("lockBuzzer", (user: number, response: any) => {
