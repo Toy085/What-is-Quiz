@@ -69,8 +69,10 @@ io.on('connection', (socket) => {
       if (!token) {
         console.log("Fix ", token);
       }
+
       socket.join(gID);
       activeBuzzes.set(gID, "host");
+      teamsInGames.set(gID, [[]]);
 
       callback?.({
         status: 200,
