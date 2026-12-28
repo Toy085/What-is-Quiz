@@ -53,7 +53,7 @@
                 host = response.playerState == "host" ? true : false;
             });
         }
-        
+
         socket.emit("getTeams", gameID, (response: any) => {
             if (response.status != 200) { return; }
             teams = response.teams
@@ -155,7 +155,7 @@
         onclick={buzz} disabled={lockedBuzzer}>Buzz</button>
     {:else if host}
         <button class="bg-red-500 hover:bg-red-700 text-white text-3xl font-bold py-6 px-7 block m-auto rounded cursor-pointer
-        disabled:cursor-not-allowed disabled:bg-gray-500"
+        disabled:cursor-not-allowed disabled:bg-gray-500 mb-5"
          onclick={resetBuzzers} disabled={!lockedBuzzer}>Unlock Buzzers</button>
     {/if}
     <div class="flex flex-row justify-evenly">
