@@ -177,18 +177,9 @@ io.on('connection', (socket) => {
       lockBuzzer: activeBuzzes.has(gameID) ? true : false
     });
   });
+
   socket.on("startGame", (gameID: string, token: string, callback: any) => {
-    const verify = validateToken(token);
-
-    if (!verify) {
-      callback?.({
-        status: 401
-      });
-
-      return;
-    }
-
-    if (!verify || verify.gameID != gameID || verify.role != "host") {
+    if (!verifyTokenWithRole(gameID, token, "host")) {
       callback?.({
         status: 401
       });
@@ -201,17 +192,7 @@ io.on('connection', (socket) => {
   });
   // Teams functions
   socket.on("setTeams", (gameID: string, token: string, teams: Array<Array<typeof player>>, callback: any) => {
-    const verify = validateToken(token);
-
-    if (!verify) {
-      callback?.({
-        status: 401
-      });
-
-      return;
-    }
-
-    if (!verify || verify.gameID != gameID || verify.role != "host") {
+    if (!verifyTokenWithRole(gameID, token, "host")) {
       callback?.({
         status: 401
       });
@@ -234,20 +215,10 @@ io.on('connection', (socket) => {
 
   // Cell functions
   socket.on("openCell", (gameID: string, token: string, index: number, cellType: number, callback: any) => {
-    const verify = validateToken(token);
-    if (!verify) {
+    if (!verifyTokenWithRole(gameID, token, "host")) {
       callback?.({
         status: 401
       });
-
-      return;
-    }
-
-    if (verify.gameID != gameID || verify.role != "host") {
-      callback?.({
-        status: 401
-      });
-      
       return;
     }
 
@@ -259,21 +230,10 @@ io.on('connection', (socket) => {
   });
 
   socket.on("closeCell", (gameID: string, token: string, index: number, callback: any) => {
-    const verify = validateToken(token);
-
-    if (!verify) {
+    if (!verifyTokenWithRole(gameID, token, "host")) {
       callback?.({
         status: 401
       });
-
-      return;
-    }
-
-    if (verify.gameID != gameID || verify.role != "host") {
-      callback?.({
-        status: 401
-      });
-
       return;
     }
 
@@ -322,17 +282,7 @@ io.on('connection', (socket) => {
   });
 
   socket.on("resetBuzzers", (gameID: string, token: string, callback: any) => {
-    const verify = validateToken(token);
-
-    if (!verify) {
-      callback?.({
-        status: 401
-      });
-
-      return;
-    }
-
-    if (!verify || verify.gameID != gameID || verify.role != "host") {
+    if (!verifyTokenWithRole(gameID, token, "host")) {
       callback?.({
         status: 401
       });
@@ -370,6 +320,20 @@ function validateToken(token: string) {
   } catch {
     return null;
   }
+}
+
+function verifyTokenWithRole(gameID: string, token: string, role: 'host' | 'player' | 'any') {
+  const verify = validateToken(token);
+
+    if (!verify) {
+      return false;
+    }
+
+    if (verify.gameID != gameID || verify.role != role && role != 'any') {
+      return false;
+    }
+
+  return true;
 }
 // Other functions
 
