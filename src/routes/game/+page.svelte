@@ -65,7 +65,12 @@
     });
 
     function startGame() {
-        inGame = true;
+        const token = getCookie("token");
+        socket.emit("startGame", gameID, token, (response: any) => {
+            if (response = 200) {
+                inGame = true;
+            }
+        });
     }
 
     socket.on("newPlayer", () => {
