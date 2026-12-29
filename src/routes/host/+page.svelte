@@ -15,7 +15,8 @@
         Quiz = localStorage?.getItem('localQuiz') ?? "";
     });
 
-    function host() {
+    function host(event: Event) {
+        event.preventDefault()
         if (!Quiz) {
             const a = document.createElement("a");
             a.href = "/";

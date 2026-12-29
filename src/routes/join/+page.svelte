@@ -11,7 +11,8 @@
     let password: string = $state("");
     let gameID: string = $state("");
 
-    function join() {
+    function join(event: Event) {
+        event.preventDefault()
         if (username.length === 0) {return;}
         socket.emit("join", (gameID), (username), (password), (response) => {
             if (response.status === 200) {
