@@ -40,6 +40,7 @@ const del_old_games = db.prepare('DELETE FROM games WHERE expire_date < ?');
 const del_old_users = db.prepare('DELETE FROM users WHERE expire_date < ?');
 
 const activeBuzzes = new Map<string, string>(); // GameID, Username
+const gameStarted = new Map<string, boolean>(); // GameID, started?
 const currentCell = new Map<string, {username: string, cellID: string}>(); // GameID, Username, CellID
 
 const player = {
@@ -70,6 +71,7 @@ io.on('connection', (socket) => {
         console.log("Fix ", token);
       }
 
+      gameStarted.set(gID, false);
       socket.join(gID);
       activeBuzzes.set(gID, "host");
       teamsInGames.set(gID, [[]]);
@@ -186,10 +188,21 @@ io.on('connection', (socket) => {
       return;
     }
 
+    gameStarted.set(gameID, true);
+    io.to(gameID).emit("sGame");
+
     callback?.({
       status: 200
     });
   });
+
+  socket.on("getGameStatus", (gameID: string, callback: any) => {
+    callback?.({
+      status: 200,
+      inGame: gameStarted.get(gameID) ? gameStarted.get(gameID) : false
+    })
+  });
+
   // Teams functions
   socket.on("setTeams", (gameID: string, token: string, teams: Array<Array<typeof player>>, callback: any) => {
     if (!verifyTokenWithRole(gameID, token, "host")) {
@@ -335,6 +348,7 @@ function verifyTokenWithRole(gameID: string, token: string, role: 'host' | 'play
 
   return true;
 }
+
 // Other functions
 
 function addUser(username: string, socketID: string, gameID: string, role: 'host' | 'player') {

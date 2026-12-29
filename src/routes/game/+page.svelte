@@ -58,6 +58,10 @@
             if (response.status != 200) { return; }
             teams = response.teams
         });
+        socket.emit("getGameStatus", gameID, (response: any) => {
+            if (response.status != 200) { return; }
+            inGame = response.inGame
+        });
     });
 
     onDestroy(() => {
@@ -78,6 +82,10 @@
             if (response.status != 200) { return; }
             teams = response.teams
         });
+    });
+
+    socket.on("sGame", () => {
+        inGame = true;
     });
 
     // Buzzer functions
