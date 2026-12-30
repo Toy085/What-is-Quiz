@@ -74,7 +74,7 @@
     function startGame() {
         const token = getCookie("token");
         socket.emit("startGame", gameID, token, (response: any) => {
-            if (response = 200) {
+            if (response == 200) {
                 inGame = true;
             }
         });
@@ -94,7 +94,54 @@
             if (response?.status != 200) { return; }
             teams = Array.isArray(response.teams) ? response.teams : [[]];
         });
-    })
+    });
+
+    function dragstartHandler(ev: DragEvent) {
+        const target = ev.currentTarget as HTMLElement;
+        ev.dataTransfer?.setData("text/plain", target.textContent ?? "");
+    }
+
+    function dragoverHandler(ev: DragEvent) {
+        ev.preventDefault();
+    }
+
+    function dropHandler(ev: DragEvent) {
+        ev.preventDefault();
+        const target = ev.currentTarget as HTMLElement;
+        const destinationTeam = Number(target.dataset.teamIndex);
+        const username = ev.dataTransfer?.getData("text/plain") ?? "";
+
+        if (
+            !Number.isInteger(destinationTeam) ||
+            !username ||
+            !teams[destinationTeam]
+        ) {
+            return;
+        }
+      
+        const sourceTeamIndex = teams.findIndex(team =>
+            team.some(player => player.username === username)
+        );
+      
+        if (sourceTeamIndex === -1) return;
+      
+        const sourceTeam = teams[sourceTeamIndex];
+        const playerIndex = sourceTeam.findIndex(
+            player => player.username === username
+        );
+      
+        if (playerIndex === -1) return;
+      
+        const [player] = sourceTeam.splice(playerIndex, 1);
+        teams[destinationTeam].push(player);
+      
+        teams = [...teams];
+
+        const token = getCookie("token");
+        socket.emit("setTeams", gameID, token, teams, (response: any) => {
+            console.log(response);
+        });
+    }
 
     socket.on("newPlayer", () => {
         socket.emit("getTeams", gameID, (response: any) => {
@@ -206,10 +253,10 @@
         {#if host}
             <div class="flex flex-row gap-5 justify-evenly"> <!--ADD DRAG AND DROP-->
                 {#each teams as t, i}
-                    <div class="flex flex-col p-2 bg-gray-200/50 rounded shadow" id={"teamBox"+i}>
+                    <div ondrop={dropHandler} ondragover={dragoverHandler} data-team-index={i} role="list" class="flex flex-col p-2 bg-gray-200/50 rounded shadow" id={"teamBox"+i}>
                         <h4 class="font-bold">Team nr. {i + 1}</h4>
                         {#each t as p}
-                            <p>{p.username}</p>
+                            <p draggable="true" ondragstart={dragstartHandler} class="cursor-grab" id={"Player" + p.username}>{p.username}</p>
                         {/each}
                     </div>
                 {/each}
