@@ -77,6 +77,10 @@
         });
     }
 
+    function addTeam() {
+        teams.push([])
+    }
+
     socket.on("newPlayer", () => {
         socket.emit("getTeams", gameID, (response: any) => {
             if (response.status != 200) { return; }
@@ -185,15 +189,19 @@
     <div class="flex flex-col gap-2 justify-center items-center">
         <h1 class="text-5xl font-bold m-5 text-center">{host ? "Configure the teams" : "Waiting for host to start"}</h1>
         {#if host}
-            <div class="flex flex-row justify-evenly"> <!--ADD DRAG AND DROP-->
-                {#each teams as t, i}
-                    <div class="flex flex-col p-2 bg-gray-200/50 rounded shadow" id={"teamBox"+i}>
-                        <h4 class="font-bold">Team nr. {i + 1}</h4>
-                        {#each t as p}
-                            <p>{p.username}</p>
-                        {/each}
-                    </div>
-                {/each}
+            <div class="flex flex-row gap-5 justify-evenly"> <!--ADD DRAG AND DROP-->
+                    {#each teams as t, i}
+                        <div class="flex flex-col p-2 bg-gray-200/50 rounded shadow" id={"teamBox"+i}>
+                            <h4 class="font-bold">Team nr. {i + 1}</h4>
+                            {#each t as p}
+                                <p>{p.username}</p>
+                            {/each}
+                        </div>
+                    {/each}
+                <button onclick={addTeam} class="flex flex-col p-2 rounded shadow bg-gray-200/20 hover:bg-gray-200/50 justify-evenly cursor-pointer">
+                    <h4 class="font-bold">Add Team</h4>
+                    <p class="text-5xl font-bold">+</p>
+                </button>
             </div>
             <button onclick={startGame} class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded cursor-pointer">Play</button>
         {:else}
