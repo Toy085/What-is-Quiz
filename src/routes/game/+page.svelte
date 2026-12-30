@@ -80,6 +80,7 @@
         });
     }
 
+    // Team functions
     function addTeam() {
         teams.push([]);
         const token = getCookie("token");
@@ -87,6 +88,13 @@
             console.log(response);
         });
     }
+
+    socket.on("updateTeams", () => {
+        socket.emit("getTeams", gameID, (response: any) => {
+            if (response?.status != 200) { return; }
+            teams = Array.isArray(response.teams) ? response.teams : [[]];
+        });
+    })
 
     socket.on("newPlayer", () => {
         socket.emit("getTeams", gameID, (response: any) => {
