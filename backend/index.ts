@@ -77,6 +77,7 @@ io.on('connection', (socket) => {
       socket.join(gID);
       activeBuzzes.set(gID, "host");
       teamsInGames.set(gID, [[]]);
+      disabledCells.set(gID, []);
 
       callback?.({
         status: 200,
