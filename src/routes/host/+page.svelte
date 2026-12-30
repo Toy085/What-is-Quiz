@@ -6,8 +6,8 @@
     const ENDPOINT = PUBLIC_BACKEND_URL;
     const socket = io(ENDPOINT);
 
-    let Teams: number = $state(2)
-    let MaxPlayers: number = $state(3)
+    let Teams: number = $state(3)
+    let MaxPlayers: number = $state(6)
     let password: string = $state("")
     let Quiz: string = $state("")
 
