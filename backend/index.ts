@@ -398,6 +398,10 @@ function generateGameID() {
   for (let i = 0; i < 3; i++) { gID += getRandomInt(10); }
   for (let i = 0; i < 3; i++) { gID += characters.charAt(Math.floor(Math.random() * characters.length)); }
 
+  if (get_game_exisits.get(gID).game_exists == 1) {
+    return generateGameID();
+  }
+
   return gID
 }
 
