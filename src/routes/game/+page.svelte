@@ -255,12 +255,12 @@
         {#if host}
             <div class="flex flex-row gap-5 justify-evenly"> <!--ADD DRAG AND DROP-->
                 {#each teams as t, i}
-                    <div ondrop={dropHandler} ondragover={dragoverHandler} data-team-index={i} role="list" class="flex flex-col p-2 bg-gray-200/50 rounded shadow" id={"teamBox"+i}>
-                        <h4 class="font-bold">Team nr. {i + 1}</h4>
+                    <div ondrop={dropHandler} ondragover={dragoverHandler} data-team-index={i} role="list" class="flex flex-col p-2 gap-2 bg-gray-200/50 rounded shadow" id={"teamBox"+i}>
+                        <h4 class="font-bold text-2xl">Team nr. {i + 1}</h4>
                         {#each t as p}
-                            <div draggable="true" ondragstart={dragstartHandler} class="flex flex-row cursor-grab" role="listitem" id={"Player" + p.username}>
-                                <img src={dragIcon} alt="">
-                                <p>{p.username}</p>
+                            <div draggable="true" ondragstart={dragstartHandler} class="flex flex-row cursor-grab bg-green-500/20 rounded p-1 w-fit hover:shadow" role="listitem" id={"Player" + p.username}>
+                                <img src={dragIcon} alt="" class="-ml-2">
+                                <p class="text-base">{p.username}</p>
                             </div>
                         {/each}
                     </div>
