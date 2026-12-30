@@ -22,6 +22,7 @@
     let gameID: string = $state("");
 
     let teams: Array<Array<typeof player>> = $state([[]]); // Teams -> Players
+    let maxTeams: number = $state(-1);
 
     const ENDPOINT = PUBLIC_BACKEND_URL;
     const socket = io(ENDPOINT);
@@ -55,12 +56,14 @@
         }
 
         socket.emit("getTeams", gameID, (response: any) => {
-            if (response.status != 200) { return; }
-            teams = response.teams
+            if (response?.status != 200) { return; }
+            teams = Array.isArray(response.teams) ? response.teams : [[]];
         });
         socket.emit("getGameStatus", gameID, (response: any) => {
             if (response.status != 200) { return; }
-            inGame = response.inGame
+            
+            inGame = response.inGame;
+            maxTeams = response.maxTeams;
         });
     });
 
@@ -83,8 +86,8 @@
 
     socket.on("newPlayer", () => {
         socket.emit("getTeams", gameID, (response: any) => {
-            if (response.status != 200) { return; }
-            teams = response.teams
+            if (response?.status != 200) { return; }
+            teams = Array.isArray(response.teams) ? response.teams : [[]];
         });
     });
 
@@ -190,18 +193,20 @@
         <h1 class="text-5xl font-bold m-5 text-center">{host ? "Configure the teams" : "Waiting for host to start"}</h1>
         {#if host}
             <div class="flex flex-row gap-5 justify-evenly"> <!--ADD DRAG AND DROP-->
-                    {#each teams as t, i}
-                        <div class="flex flex-col p-2 bg-gray-200/50 rounded shadow" id={"teamBox"+i}>
-                            <h4 class="font-bold">Team nr. {i + 1}</h4>
-                            {#each t as p}
-                                <p>{p.username}</p>
-                            {/each}
-                        </div>
-                    {/each}
-                <button onclick={addTeam} class="flex flex-col p-2 rounded shadow bg-gray-200/20 hover:bg-gray-200/50 justify-evenly cursor-pointer">
-                    <h4 class="font-bold">Add Team</h4>
-                    <p class="text-5xl font-bold">+</p>
-                </button>
+                {#each teams as t, i}
+                    <div class="flex flex-col p-2 bg-gray-200/50 rounded shadow" id={"teamBox"+i}>
+                        <h4 class="font-bold">Team nr. {i + 1}</h4>
+                        {#each t as p}
+                            <p>{p.username}</p>
+                        {/each}
+                    </div>
+                {/each}
+                {#if teams.length < maxTeams}
+                    <button onclick={addTeam} class="flex flex-col p-2 rounded shadow bg-gray-200/20 hover:bg-gray-200/50 justify-evenly cursor-pointer">
+                        <h4 class="font-bold">Add Team</h4>
+                        <p class="text-5xl font-bold">+</p>
+                    </button>
+                {/if}
             </div>
             <button onclick={startGame} class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded cursor-pointer">Play</button>
         {:else}

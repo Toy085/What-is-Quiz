@@ -23,15 +23,16 @@ const io = new Server(server, {
 });
   // Database
 const db = new DatabaseSync('app.db');
-db.exec('CREATE TABLE IF NOT EXISTS games (gameID TEXT NOT NULL, quiz TEXT NOT NULL, password TEXT, users BLOB NOT NULL, MaxPlayers NUMBER NOT NULL, Teams TEXT, expire_date DATE)');
+db.exec('CREATE TABLE IF NOT EXISTS games (gameID TEXT NOT NULL, quiz TEXT NOT NULL, password TEXT, users BLOB NOT NULL, MaxPlayers NUMBER NOT NULL, maxTeams TEXT, expire_date DATE)');
 db.exec("CREATE TABLE IF NOT EXISTS users (id INTEGER PRIMARY KEY NOT NULL, gameID TEXT, token TEXT NOT NULL UNIQUE, username TEXT, role TEXT NOT NULL CHECK (role IN ('host', 'player')), expire_date DATE)");
 
 // Database functions
-const add_game = db.prepare('INSERT INTO games (gameID, quiz, password, users, MaxPlayers, Teams, expire_date) VALUES (?, ?, ?, ?, ?, ?, ?)');
+const add_game = db.prepare('INSERT INTO games (gameID, quiz, password, users, MaxPlayers, maxTeams, expire_date) VALUES (?, ?, ?, ?, ?, ?, ?)');
 const add_user = db.prepare('INSERT INTO users (gameID, token, username, role, expire_date) VALUES (?, ?, ?, ?, ?)');
 
 const get_quiz = db.prepare('SELECT quiz FROM games WHERE gameID = ?');
-const get_game = db.prepare('SELECT EXISTS(SELECT 1 FROM games WHERE gameID = ?) AS game_exists');
+const get_game_exisits = db.prepare('SELECT EXISTS(SELECT 1 FROM games WHERE gameID = ?) AS game_exists');
+const get_game = db.prepare('SELECT * FROM games WHERE gameID = ?');
 const get_game_pwd = db.prepare('SELECT password FROM games WHERE gameID = ?');
 const get_user_by_token = db.prepare('SELECT * FROM users WHERE token = ?');
 
@@ -53,7 +54,7 @@ let teamsInGames = new Map<string, Array<Array<typeof player>>>(); // GameID -> 
 io.on('connection', (socket) => {
   console.log(`User connected: ${socket.id}`);
 
-  socket.on("host", async (quiz: string, teams: number, maxUsers: Number, password: string, callback: any) => {
+  socket.on("host", async (quiz: string, maxTeams: number, maxUsers: Number, password: string, callback: any) => {
     try {
       const gID = generateGameID();
 
@@ -65,7 +66,7 @@ io.on('connection', (socket) => {
 
       const hashedPassword = password ? await bcrypt.hash(password, 10) : "";
 
-      add_game.run(gID, quiz, hashedPassword, "", maxUsers, teams, expireDate.toISOString());
+      add_game.run(gID, quiz, hashedPassword, "", maxUsers, maxTeams, expireDate.toISOString());
       const token = addUser("host", socket.id, gID, "host");
       if (!token) {
         console.log("Fix ", token);
@@ -91,7 +92,7 @@ io.on('connection', (socket) => {
   });
   
   socket.on("join", async (gameID: string, username: string, password: string, callback: any) => {
-    if (get_game.get(gameID).game_exists == 0) {
+    if (get_game_exisits.get(gameID).game_exists == 0) {
       callback?.({
         status: 404,
         error: "Game does not exist"
@@ -134,7 +135,7 @@ io.on('connection', (socket) => {
   });
   
   socket.on("rejoin", (gameID: string, token: string, callback: any) => {
-    if (get_game.get(gameID).game_exists == 0) {
+    if (get_game_exisits.get(gameID).game_exists == 0) {
       callback?.({
         status: 404,
         error: "Game does not exist"
@@ -197,8 +198,19 @@ io.on('connection', (socket) => {
   });
 
   socket.on("getGameStatus", (gameID: string, callback: any) => {
+    const game = get_game.get(gameID);
+
+    if (!game) {
+      callback?.({
+        status: 404
+      });
+
+      return;
+    }
+
     callback?.({
       status: 200,
+      maxTeams: game.maxTeams,
       inGame: gameStarted.get(gameID) ? gameStarted.get(gameID) : false
     })
   });
@@ -222,7 +234,7 @@ io.on('connection', (socket) => {
   socket.on("getTeams", (gameID: string, callback: any) => {
     callback?.({
       status: 200,
-      teams: teamsInGames.get(gameID)
+      teams: teamsInGames.get(gameID) ?? [[]]
     });
   });
 
