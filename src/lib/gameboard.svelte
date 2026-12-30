@@ -6,6 +6,7 @@
     hosting: boolean;
     QuestionText: Array<string>;
     CategoriesText: Array<string>;
+    disabledCells?: Array<number>;
     openCell?: (index: number, cellType: number) => void;
     lockCell?: (cellID: number) => void;
   }
@@ -15,6 +16,7 @@
     hosting = false,
     QuestionText = $bindable(Array(25).fill("")),
     CategoriesText = $bindable(Array(5).fill("Lorem")),
+    disabledCells = $bindable([]),
     openCell: onOpenCell,
     lockCell: onLockCell
   }: Props = $props();
@@ -26,13 +28,12 @@
 
   let activeCell = $state<number | null>(null);
   let currentCellType = $state<number>(cellTypes.text);
-  let disabledCells = $state(new Set<number>());
 
   const cells = Array.from({ length: 25 }, (_, i) => i);
   const titleCells = Array.from({ length: 5 }, (_, i) => i);
 
   function editCell(index: number, cellType: number): void {
-    if (cellType === cellTypes.text && disabledCells.has(index)) {
+    if (cellType === cellTypes.text && disabledCells.includes(index)) {
       return;
     }
 
@@ -48,7 +49,7 @@
       return;
     }
 
-    if (disabledCells.has(index)) return;
+    if (disabledCells.includes(index)) return;
 
     onOpenCell?.(index, cellType);
   }
@@ -57,7 +58,7 @@
     if (cellType === cellTypes.text && (index < 0 || index >= 25)) return;
     if (cellType === cellTypes.title && (index < 0 || index >= 5)) return;
 
-    if (cellType === cellTypes.text && disabledCells.has(index)) return;
+    if (cellType === cellTypes.text && disabledCells.includes(index)) return;
 
     currentCellType = cellType;
     activeCell = index;
@@ -66,7 +67,9 @@
   function disableCell(cellID: number): void {
     if (cellID < 0 || cellID >= 25) return;
 
-    disabledCells = new Set([...disabledCells, cellID]);
+    if (!disabledCells.includes(cellID)) {
+      disabledCells = [...disabledCells, cellID];
+    }
 
     if (activeCell === cellID && currentCellType === cellTypes.text) {
       closeEditCell();
@@ -83,9 +86,7 @@
   function enableCell(cellID: number): void {
     if (cellID < 0 || cellID >= 25) return;
 
-    const updated = new Set(disabledCells);
-    updated.delete(cellID);
-    disabledCells = updated;
+    disabledCells = disabledCells.filter((index) => index !== cellID);
   }
 
   function closeEditCell(): void {
@@ -139,13 +140,13 @@
       <button
         type="button"
         class="flex justify-center items-center rounded-lg w-50 h-25 transition-all ease-in-out delay-50"
-        class:bg-blue-600={!disabledCells.has(index)}
-        class:hover:bg-blue-700={!disabledCells.has(index)}
-        class:bg-gray-500={disabledCells.has(index)}
-        class:cursor-not-allowed={disabledCells.has(index)}
-        class:cursor-pointer={!disabledCells.has(index)}
-        disabled={disabledCells.has(index)}
-        aria-disabled={disabledCells.has(index)}
+        class:bg-blue-600={!disabledCells.includes(index)}
+        class:hover:bg-blue-700={!disabledCells.includes(index)}
+        class:bg-gray-500={disabledCells.includes(index)}
+        class:cursor-not-allowed={disabledCells.includes(index)}
+        class:cursor-pointer={!disabledCells.includes(index)}
+        disabled={disabledCells.includes(index)}
+        aria-disabled={disabledCells.includes(index)}
         id={"cell" + index}
         data-index={index}
         onclick={() => onCellClick(index, cellTypes.text)}

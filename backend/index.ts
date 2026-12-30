@@ -265,9 +265,9 @@ io.on('connection', (socket) => {
       return;
     }
 
-    let dCells = disabledCells.get(gameID);
+    let dCells = disabledCells.get(gameID) ?? [];
     dCells?.push(index)
-    disabledCells.set(gameID, dCells ? dCells : disabledCells.get(gameID) ?? []);
+    disabledCells.set(gameID, dCells);
     
     io.to(gameID).emit("cCell", index);
 

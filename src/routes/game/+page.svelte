@@ -230,6 +230,7 @@
         creation={false}
         CategoriesText={categoriesText} 
         QuestionText={questionText}
+        bind:disabledCells={disabledCells}
         openCell={openCell}
         lockCell={closeCell}
     />
