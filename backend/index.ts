@@ -225,6 +225,7 @@ io.on('connection', (socket) => {
     }
 
     teamsInGames.set(gameID, teams);
+    io.to(gameID).emit("updateTeams");
     
     callback?.({
       status: 200

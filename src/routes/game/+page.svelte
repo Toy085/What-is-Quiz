@@ -81,7 +81,11 @@
     }
 
     function addTeam() {
-        teams.push([])
+        teams.push([]);
+        const token = getCookie("token");
+        socket.emit("setTeams", gameID, token, teams, (response: any) => {
+            console.log(response);
+        });
     }
 
     socket.on("newPlayer", () => {
