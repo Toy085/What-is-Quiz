@@ -40,9 +40,9 @@ const del_game = db.prepare('DELETE FROM games WHERE gameID = ?');
 const del_old_games = db.prepare('DELETE FROM games WHERE expire_date < ?');
 const del_old_users = db.prepare('DELETE FROM users WHERE expire_date < ?');
 
-const activeBuzzes = new Map<string, string>(); // GameID, Username
-const gameStarted = new Map<string, boolean>(); // GameID, started?
-const currentCell = new Map<string, {username: string, cellID: string}>(); // GameID, Username, CellID
+let activeBuzzes = new Map<string, string>(); // GameID, Username
+let gameStarted = new Map<string, boolean>(); // GameID, started?
+let currentCell = new Map<string, {username: string, cellID: string}>(); // GameID, Username, CellID
 
 const player = {
   username: "",
