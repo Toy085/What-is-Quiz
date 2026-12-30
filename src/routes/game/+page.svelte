@@ -232,14 +232,14 @@
     />
     {#if !host}
         <button class="bg-red-500 hover:bg-red-700 text-white text-3xl font-bold py-2 px-4 block m-auto rounded cursor-pointer
-        disabled:cursor-not-allowed disabled:bg-gray-500 mb-5" 
-        onclick={buzz} disabled={lockedBuzzer}>Buzz</button>
+        disabled:cursor-not-allowed disabled:bg-gray-500 mb-5 relative z-10" 
+        onclick={buzz} disabled={lockedBuzzer}>Buzz</button> <!--SHOW WHEN CELL OPEN--> 
     {:else if host}
         <button class="bg-red-500 hover:bg-red-700 text-white text-3xl font-bold py-6 px-7 block m-auto rounded cursor-pointer
-        disabled:cursor-not-allowed disabled:bg-gray-500 mb-5"
+        disabled:cursor-not-allowed disabled:bg-gray-500 mb-5 relative z-10"
          onclick={resetBuzzers} disabled={!lockedBuzzer}>Unlock Buzzers</button>
     {/if}
-    <div class="flex flex-row justify-evenly">
+    <div class="flex flex-row justify-evenly relative z-10">
         {#each teams as t, i}
             <div class="flex flex-col p-2 bg-gray-200/50 rounded shadow" id={"teamBox"+i}>
                 <h4 class="font-bold">Team nr. {i + 1}</h4>
