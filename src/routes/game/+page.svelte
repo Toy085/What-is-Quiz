@@ -18,6 +18,7 @@
     let categoriesText = $state<string[]>(Array(5).fill("Lorem"));
     let questionText = $state<string[]>(Array(25).fill(""));
     let gameboard: any = $state();
+    let disabledCells: Array<number> = $state([]);
 
     let username: string = $state("");
     let gameID: string = $state("");
