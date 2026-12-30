@@ -2,6 +2,7 @@
     import { onMount, onDestroy } from 'svelte';
     import { io } from 'socket.io-client';
     import Gameboard from '$lib/gameboard.svelte';
+    import dragIcon from "$lib/assets/icons/drag_indicator_24dp_000000_FILL0_wght400_GRAD0_opsz24.svg";
     import { PUBLIC_BACKEND_URL } from '$env/static/public';
 
     let inGame: boolean = $state(false);
@@ -98,7 +99,8 @@
 
     function dragstartHandler(ev: DragEvent) {
         const target = ev.currentTarget as HTMLElement;
-        ev.dataTransfer?.setData("text/plain", target.textContent ?? "");
+        console.log(target)
+        ev.dataTransfer?.setData("text/plain", target.lastChild?.textContent ?? "");
     }
 
     function dragoverHandler(ev: DragEvent) {
@@ -256,7 +258,10 @@
                     <div ondrop={dropHandler} ondragover={dragoverHandler} data-team-index={i} role="list" class="flex flex-col p-2 bg-gray-200/50 rounded shadow" id={"teamBox"+i}>
                         <h4 class="font-bold">Team nr. {i + 1}</h4>
                         {#each t as p}
-                            <p draggable="true" ondragstart={dragstartHandler} class="cursor-grab" id={"Player" + p.username}>{p.username}</p>
+                            <div draggable="true" ondragstart={dragstartHandler} class="flex flex-row cursor-grab" role="listitem" id={"Player" + p.username}>
+                                <img src={dragIcon} alt="">
+                                <p>{p.username}</p>
+                            </div>
                         {/each}
                     </div>
                 {/each}
