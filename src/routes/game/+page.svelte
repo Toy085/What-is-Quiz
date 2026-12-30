@@ -66,6 +66,7 @@
             
             inGame = response.inGame;
             maxTeams = response.maxTeams;
+            disabledCells = response.disabledCells;
         });
     });
 
@@ -184,6 +185,7 @@
     
     socket.on("cCell", (index: number) => {
         gameboard?.disableCell(index);
+        disabledCells.push(index);
     });
 
     function openCell(index: number, cellType: number) {

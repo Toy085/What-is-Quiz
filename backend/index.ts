@@ -212,7 +212,8 @@ io.on('connection', (socket) => {
     callback?.({
       status: 200,
       maxTeams: game.maxTeams,
-      inGame: gameStarted.get(gameID) ? gameStarted.get(gameID) : false
+      disabledCells: disabledCells.get(gameID) ?? [],
+      inGame: gameStarted.get(gameID) ?? false
     })
   });
 
@@ -264,6 +265,10 @@ io.on('connection', (socket) => {
       return;
     }
 
+    let dCells = disabledCells.get(gameID);
+    dCells?.push(index)
+    disabledCells.set(gameID, dCells ? dCells : disabledCells.get(gameID) ?? []);
+    
     io.to(gameID).emit("cCell", index);
 
     callback?.({
