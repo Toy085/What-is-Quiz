@@ -42,7 +42,6 @@ const del_old_users = db.prepare('DELETE FROM users WHERE expire_date < ?');
 
 let activeBuzzes = new Map<string, number>(); // GameID, User ID
 let gameStarted = new Map<string, boolean>(); // GameID, started?
-let currentCell = new Map<string, {username: string, cellID: string}>(); // GameID, Username, CellID
 let disabledCells = new Map<string, Array<number>>(); // GamID, CellID(s)
 
 const player = {

@@ -77,7 +77,7 @@
     function startGame() {
         const token = getCookie("token");
         socket.emit("startGame", gameID, token, (response: any) => {
-            if (response == 200) {
+            if (response?.status == 200) {
                 inGame = true;
             }
         });
