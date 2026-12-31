@@ -1,3 +1,5 @@
+import { error } from "node:console";
+
 const express = require('express');
 const jwt = require('jsonwebtoken');
 const dotenv = require('dotenv');
@@ -21,6 +23,7 @@ const io = new Server(server, {
     methods: ["GET", "POST"]
   }
 });
+
   // Database
 const db = new DatabaseSync('app.db');
 db.exec('CREATE TABLE IF NOT EXISTS games (gameID TEXT NOT NULL, quiz TEXT NOT NULL, password TEXT, users BLOB NOT NULL, MaxPlayers NUMBER NOT NULL, maxTeams TEXT, expire_date DATE)');
@@ -104,7 +107,8 @@ io.on('connection', (socket: any) => {
 
     if (!await bcrypt.compare(password, get_game_pwd.get(gameID).password) && get_game_pwd.get(gameID).password != "") {
       callback?.({
-        status: 401
+        status: 401,
+        error: "Invaild password"
       });
       return;
     }
@@ -112,9 +116,6 @@ io.on('connection', (socket: any) => {
     del_old_users.run(new Date().toISOString());
 
     const token = addUser(username, socket.id, gameID, "player");
-    if (!token) {
-      console.log("Fix ", token);
-    }
 
     socket.join(gameID);
 
@@ -150,7 +151,8 @@ io.on('connection', (socket: any) => {
 
     if (!verify || !user) {
       callback?.({
-        status: 401
+        status: 401,
+        error: "Failed authentication"
       });
 
       return;
@@ -158,7 +160,8 @@ io.on('connection', (socket: any) => {
 
     if (user.gameID != verify.gameID) {
       callback?.({
-        status: 401
+        status: 401,
+        error: "Wrong GameID"
       });
 
       return;
@@ -166,7 +169,8 @@ io.on('connection', (socket: any) => {
     
     if (user.gameID != gameID || verify.gameID != gameID) {
       callback?.({
-        status: 401
+        status: 401,
+        error: "Wrong GameID"
       });
 
       return;
@@ -185,7 +189,8 @@ io.on('connection', (socket: any) => {
   socket.on("startGame", (gameID: string, token: string, callback: any) => {
     if (!verifyTokenWithRole(gameID, token, "host")) {
       callback?.({
-        status: 401
+        status: 401,
+        error: "User is not a Host"
       });
       return;
     }
@@ -203,7 +208,8 @@ io.on('connection', (socket: any) => {
 
     if (!game) {
       callback?.({
-        status: 404
+        status: 404,
+        error: "Game does not exist"
       });
 
       return;
@@ -221,7 +227,8 @@ io.on('connection', (socket: any) => {
   socket.on("setTeams", (gameID: string, token: string, teams: Array<Array<typeof player>>, callback: any) => {
     if (!verifyTokenWithRole(gameID, token, "host")) {
       callback?.({
-        status: 401
+        status: 401,
+        error: "User is not a Host"
       });
       return;
     }
@@ -245,7 +252,8 @@ io.on('connection', (socket: any) => {
   socket.on("openCell", (gameID: string, token: string, index: number, cellType: number, callback: any) => {
     if (!verifyTokenWithRole(gameID, token, "host")) {
       callback?.({
-        status: 401
+        status: 401,
+        error: "User is not a Host"
       });
       return;
     }
@@ -260,7 +268,8 @@ io.on('connection', (socket: any) => {
   socket.on("closeCell", (gameID: string, token: string, index: number, callback: any) => {
     if (!verifyTokenWithRole(gameID, token, "host")) {
       callback?.({
-        status: 401
+        status: 401,
+        error: "User is not a Host"
       });
       return;
     }
@@ -292,7 +301,8 @@ io.on('connection', (socket: any) => {
 
     if (!verify || !user) {
       callback?.({
-        status: 401
+        status: 401,
+        error: "Failed authentication"
       });
 
       return;
@@ -300,7 +310,8 @@ io.on('connection', (socket: any) => {
 
     if (verify.gameID != gameID || user.gameID != gameID || verify.gameID != user.gameID) {
       callback?.({
-        status: 401
+        status: 401,
+        error: "Wrong GameID"
       });
 
       return;
@@ -316,7 +327,8 @@ io.on('connection', (socket: any) => {
   socket.on("resetBuzzers", (gameID: string, token: string, callback: any) => {
     if (!verifyTokenWithRole(gameID, token, "host")) {
       callback?.({
-        status: 401
+        status: 401,
+        error: "User is not a Host"
       });
       return;
     }
