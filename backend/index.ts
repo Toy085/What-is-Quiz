@@ -108,6 +108,7 @@ io.on('connection', (socket: any) => {
         status: 401,
         error: "Invaild password"
       });
+      
       return;
     }
     
@@ -121,6 +122,8 @@ io.on('connection', (socket: any) => {
         status: 403,
         error: "Full game"
       });
+
+      return;
     }
 
     const token = addUser(username, socket.id, gameID, "player");
