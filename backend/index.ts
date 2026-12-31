@@ -40,7 +40,7 @@ const del_game = db.prepare('DELETE FROM games WHERE gameID = ?');
 const del_old_games = db.prepare('DELETE FROM games WHERE expire_date < ?');
 const del_old_users = db.prepare('DELETE FROM users WHERE expire_date < ?');
 
-let activeBuzzes = new Map<string, number>(); // GameID, Username
+let activeBuzzes = new Map<string, number>(); // GameID, User ID
 let gameStarted = new Map<string, boolean>(); // GameID, started?
 let currentCell = new Map<string, {username: string, cellID: string}>(); // GameID, Username, CellID
 let disabledCells = new Map<string, Array<number>>(); // GamID, CellID(s)
@@ -75,7 +75,7 @@ io.on('connection', (socket: any) => {
 
       gameStarted.set(gID, false);
       socket.join(gID);
-      activeBuzzes.set(gID, "host");
+      activeBuzzes.set(gID, -1);
       teamsInGames.set(gID, [[]]);
       disabledCells.set(gID, []);
 
