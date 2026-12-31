@@ -1,5 +1,3 @@
-import { Socket } from "socket.io";
-
 const express = require('express');
 const jwt = require('jsonwebtoken');
 const dotenv = require('dotenv');
@@ -42,7 +40,7 @@ const del_game = db.prepare('DELETE FROM games WHERE gameID = ?');
 const del_old_games = db.prepare('DELETE FROM games WHERE expire_date < ?');
 const del_old_users = db.prepare('DELETE FROM users WHERE expire_date < ?');
 
-let activeBuzzes = new Map<string, string>(); // GameID, Username
+let activeBuzzes = new Map<string, number>(); // GameID, Username
 let gameStarted = new Map<string, boolean>(); // GameID, started?
 let currentCell = new Map<string, {username: string, cellID: string}>(); // GameID, Username, CellID
 let disabledCells = new Map<string, Array<number>>(); // GamID, CellID(s)
@@ -54,7 +52,7 @@ const player = {
 
 let teamsInGames = new Map<string, Array<Array<typeof player>>>(); // GameID -> Teams -> Players
 
-io.on('connection', (socket: Socket) => {
+io.on('connection', (socket: any) => {
   console.log(`User connected: ${socket.id}`);
 
   socket.on("host", async (quiz: string, maxTeams: number, maxUsers: Number, password: string, callback: any) => {

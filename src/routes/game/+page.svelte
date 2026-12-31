@@ -8,7 +8,7 @@
     let inGame: boolean = $state(false);
     let host: boolean = $state(false);
     let lockedBuzzer: boolean = $state(true);
-    let buzzed: number = $state(0);
+    let buzzed: number = $state(-1);
 
     const player = {
         username: "",
@@ -166,6 +166,7 @@
 
     socket.on("unlockBuzzer", () => {
         lockedBuzzer = false;
+        buzzed = -1;
     });
 
     function buzz() {
@@ -248,7 +249,7 @@
             <div class="flex flex-col p-2 bg-gray-200/50 rounded shadow" id={"teamBox"+i}>
                 <h4 class="font-bold">Team nr. {i + 1}</h4>
                 {#each t as p}
-                    <p>{p.username}</p>
+                    <p class={p.id == buzzed ? "text-red-500" : ""}>{p.username}</p>
                 {/each}
             </div>
         {/each}
