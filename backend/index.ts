@@ -1,3 +1,5 @@
+import { Socket } from "socket.io";
+
 const express = require('express');
 const jwt = require('jsonwebtoken');
 const dotenv = require('dotenv');
@@ -52,7 +54,7 @@ const player = {
 
 let teamsInGames = new Map<string, Array<Array<typeof player>>>(); // GameID -> Teams -> Players
 
-io.on('connection', (socket) => {
+io.on('connection', (socket: Socket) => {
   console.log(`User connected: ${socket.id}`);
 
   socket.on("host", async (quiz: string, maxTeams: number, maxUsers: Number, password: string, callback: any) => {
