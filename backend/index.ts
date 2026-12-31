@@ -113,6 +113,16 @@ io.on('connection', (socket: any) => {
     
     del_old_users.run(new Date().toISOString());
 
+    const game = get_game.get(gameID);
+    const playerCount = -1 // Replace with Game player count
+
+    if (playerCount >= game.MaxPlayers) {
+      callback?.({
+        status: 403,
+        error: "Full game"
+      });
+    }
+
     const token = addUser(username, socket.id, gameID, "player");
 
     socket.join(gameID);
