@@ -18,6 +18,7 @@ This was made with [svelte](https://svelte.dev/) for the frontend, and [socket.i
 
 > [!WARNING]
 > The website only works when the server and client are running at the same time.
+
 > [!NOTE]
 > Remeber to create an .env file for the client and server. You can find examples in where they should be placed.
 
