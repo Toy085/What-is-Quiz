@@ -1,4 +1,8 @@
 ![Hackatime Badge](https://hackatime-badge.hackclub.com/U09M6CNTTML/Jeopardy)
+
+## Images
+<img width="587" height="284" alt="image" src="https://github.com/user-attachments/assets/2977ec0e-0af3-4a68-8ea4-38399059173e" />
+
 ## Developing
 
 Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
