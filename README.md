@@ -6,7 +6,12 @@
 
 ## Developing
 
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
+> [!WARNING]
+> The website only works when the server and client are running at the same time.
+
+### Client
+
+Install dependencies with `npm install` (or `pnpm install` or `yarn`)
 
 ```sh
 npm run dev
@@ -15,9 +20,20 @@ npm run dev
 npm run dev -- --open
 ```
 
+### Server
+
+```sh
+cd backend
+```
+Install dependencies with `npm install` (or `pnpm install` or `yarn`)
+
+```sh
+npm run dev
+```
+
 ## Building
 
-To create a production version of your app:
+To create a production version of the website:
 
 ```sh
 npm run build
