@@ -1,5 +1,13 @@
 ![Hackatime Badge](https://hackatime-badge.hackclub.com/U09M6CNTTML/Jeopardy)
 
+# What Is Quiz?
+
+*What Is Quiz* is a website based on the hit gameshow *Jeopardy*. You can create, host and play quizes all on the same website.
+
+### HOW THIS WAS MADE
+
+This was made with [svelte](https://svelte.dev/) for the frontend, and [socket.io](https://socket.io/) connecting the frontend with the backend.
+
 ## Images
 <img width="1313" height="879" alt="image" src="https://github.com/user-attachments/assets/c69d6e65-39f8-48ae-b075-afb818c350bc" />
 <img width="587" height="284" alt="image" src="https://github.com/user-attachments/assets/2977ec0e-0af3-4a68-8ea4-38399059173e" />
