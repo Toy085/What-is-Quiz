@@ -1,4 +1,5 @@
 <script lang="ts">
+    import { onMount } from 'svelte';
     import Gameboard from '$lib/gameboard.svelte';
     import Returnbutton from '$lib/assets/returnbutton.svelte';
 
@@ -7,11 +8,13 @@
     let creationMode: boolean = $state(false);
     let autoSaveQuiz: boolean = $state(true);
 
-    if (localStorage?.getItem('localQuiz')) {
-        const tempQuiz = JSON.parse(localStorage.getItem('localQuiz') || '{}');
-        categoriesText = tempQuiz.categoriesText || Array(5).fill("Lorem");
-        questionText = tempQuiz.questionText || Array(25).fill("");
-    }
+    onMount(() => {
+        if (localStorage?.getItem('localQuiz')) {
+            const tempQuiz = JSON.parse(localStorage.getItem('localQuiz') || '{}');
+            categoriesText = tempQuiz.categoriesText || Array(5).fill("Lorem");
+            questionText = tempQuiz.questionText || Array(25).fill("");
+        }
+    });
     
     clearTimeout;
     setTimeout(autoSave, 10000);
@@ -83,7 +86,12 @@
 <h1 class="text-2xl font-bold m-4 text-center">Hello!</h1>
 
 {#if creationMode}
-    <Gameboard creation={true} bind:QuestionText={questionText} bind:CategoriesText={categoriesText} />
+    <Gameboard 
+        hosting={false} 
+        creation={true} 
+        bind:QuestionText={questionText} 
+        bind:CategoriesText={categoriesText} 
+    />
 
     <div class="flex justify-center items-center m-auto w-[85vw]">
         <button onclick={saveQuiz} class="bg-blue-500 hover:bg-blue-700 m-auto inline text-white font-bold p-2 rounded cursor-pointer">Save Quiz</button>
@@ -96,7 +104,7 @@
         <input type="file" id="jsonInput" accept=".WhatIsQuiz" onchange={quizUpload} class="hidden">
         <label for="jsonInput" class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded cursor-pointer">Edit an old Quiz</label>
         
-        <button onclick={creationMode = true} class="bg-blue-500 hover:bg-blue-700 text-white font-bold p-2 rounded cursor-pointer">Create a new Quiz</button>
+        <button onclick={() => creationMode = true} class="bg-blue-500 hover:bg-blue-700 text-white font-bold p-2 rounded cursor-pointer">Create a new Quiz</button>
     </div>
 {/if}
 
