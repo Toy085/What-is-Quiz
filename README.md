@@ -12,6 +12,7 @@ This was made with [svelte](https://svelte.dev/) for the frontend, and [socket.i
 
 <img width="1313" height="879" alt="image" src="https://github.com/user-attachments/assets/c69d6e65-39f8-48ae-b075-afb818c350bc" />
 <img width="1210" height="821" alt="image" src="https://github.com/user-attachments/assets/d1290eee-eafc-4fa6-8901-be360031dce1" />
+<img width="1210" height="821" alt="image" src="https://github.com/user-attachments/assets/23463483-6eeb-4f8b-9757-5aa186d21ab8" />
 <img width="587" height="284" alt="image" src="https://github.com/user-attachments/assets/2977ec0e-0af3-4a68-8ea4-38399059173e" />
 
 ## Developing
